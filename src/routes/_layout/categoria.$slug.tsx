@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CategoryPage } from "@/components/CampusPages/CategoryPage";
 
-export const Route = createFileRoute("/categoria/$slug")({
+export const Route = createFileRoute("/_layout/categoria/$slug")({
   head: () => ({
     meta: [
       { title: "Categoria — InfoCampus" },

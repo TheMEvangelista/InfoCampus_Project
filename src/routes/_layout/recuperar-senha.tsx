@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ResetPasswordPage } from "@/components/CampusPages/ResetPasswordPage";
 
-export const Route = createFileRoute("/recuperar-senha")({
+export const Route = createFileRoute("/_layout/recuperar-senha")({
   head: () => ({
     meta: [
       { title: "Recuperar senha — InfoCampus" },

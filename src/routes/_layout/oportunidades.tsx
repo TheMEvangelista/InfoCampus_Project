@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ListingPage } from "@/components/CampusPages/ListingPage";
 
-export const Route = createFileRoute("/oportunidades")({
+export const Route = createFileRoute("/_layout/oportunidades")({
   head: () => ({
     meta: [
       { title: "Oportunidades — InfoCampus" },

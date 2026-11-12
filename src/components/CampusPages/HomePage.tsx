@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp, Settings, Star, Users } from "lucide-react";
-import { AppShell } from "@/components/AppShell";
 import {
   Composer,
   Empty,
@@ -276,8 +275,8 @@ export function HomePage() {
   );
 
   return (
-    <AppShell aside={aside}>
-      <div className="space-y-8">
+    <div className="flex gap-5">
+      <div className="min-w-0 flex-1 space-y-8">
         <div>
           <h1 className="text-2xl font-extrabold md:text-3xl">
             Bem-vindo ao InfoCampus <span className="text-primary">.</span>
@@ -463,7 +462,8 @@ export function HomePage() {
           </div>
         </section>
       </div>
+      <aside className="hidden w-80 shrink-0 space-y-6 xl:block">{aside}</aside>
       <EventDetailsDialog event={activeEvent} onClose={() => setActiveEvent(null)} />
-    </AppShell>
+    </div>
   );
 }

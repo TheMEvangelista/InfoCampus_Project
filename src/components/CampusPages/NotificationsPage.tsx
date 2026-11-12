@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCheck, UserRound } from "lucide-react";
-import { AppShell } from "@/components/AppShell";
 import { Empty, PageHeading } from "@/components/CampusContent";
 import { BackButton } from "@/components/CampusContent/BackButton";
 import { useAuth } from "@/lib/auth";
@@ -157,7 +156,7 @@ export function NotificationsPage() {
     ]);
   }
   return (
-    <AppShell>
+    <>
       <BackButton />
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <PageHeading title="Notificações" />
@@ -261,6 +260,6 @@ export function NotificationsPage() {
           </section>
         </>
       )}
-    </AppShell>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/CampusPages/LegalPage";
 
-export const Route = createFileRoute("/termos")({
+export const Route = createFileRoute("/_layout/termos")({
   head: () => ({
     meta: [
       { title: "Termos de uso — InfoCampus" },

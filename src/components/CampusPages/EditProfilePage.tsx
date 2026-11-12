@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "r
 import { useQueryClient } from "@tanstack/react-query";
 import { FileUp, LoaderCircle, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
 import { BackButton } from "@/components/CampusContent/BackButton";
 import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { useAuth, useProfile } from "@/lib/auth";
@@ -79,7 +78,7 @@ export function EditProfilePage() {
     await Promise.all([queryClient.invalidateQueries({ queryKey: ["profile"] }), queryClient.invalidateQueries({ queryKey: ["public-profile"] })]);
   }
 
-  return <AppShell>
+  return <>
     <BackButton />
     <PageHeading title="Editar perfil" />
     {!user ? <LoginPrompt /> : profile && <form key={profile.id} onSubmit={save} className="rounded-xl border border-border bg-card p-5 shadow-card sm:p-7">
@@ -114,5 +113,5 @@ export function EditProfilePage() {
       </section>
       <div className="mt-7 flex justify-end border-t border-border pt-5"><Button type="submit" disabled={saveBusy || uploadBusy}>{saveBusy ? "Salvando..." : "Salvar alterações"}</Button></div>
     </form>}
-  </AppShell>;
+  </>;
 }

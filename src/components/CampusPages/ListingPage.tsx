@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { AppShell } from "@/components/AppShell";
 import {
   ArticleCard,
   BackButton,
@@ -48,7 +47,7 @@ export function ListingPage({
     } as Record<string, string>
   )[kind]!;
   return (
-    <AppShell>
+    <>
       <BackButton fallbackTo="/" />
       <PageHeading title={config} />
       {(kind === "noticias" || kind === "artigos") && (
@@ -146,6 +145,6 @@ export function ListingPage({
           })()}
         </div>
       )}
-    </AppShell>
+    </>
   );
 }

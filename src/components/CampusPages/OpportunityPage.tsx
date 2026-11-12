@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ExternalLink, FileText, Paperclip } from "lucide-react";
-import { AppShell } from "@/components/AppShell";
 import { BackButton, Empty, OpportunityTile, SectionHeading } from "@/components/CampusContent";
 import { safeUrl } from "@/lib/url";
 import { dateLong } from "@/lib/format";
@@ -20,7 +19,7 @@ export function OpportunityPage({ id }: { id: string }) {
   const detailsUrl = item ? safeUrl(item.link) : null;
 
   return (
-    <AppShell>
+    <>
       {!item ? (
         <Empty text="Oportunidade não encontrada." />
       ) : (
@@ -142,6 +141,6 @@ export function OpportunityPage({ id }: { id: string }) {
           )}
         </article>
       )}
-    </AppShell>
+    </>
   );
 }

@@ -9,68 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as ArtigosRouteImport } from './routes/artigos'
-import { Route as BuscarRouteImport } from './routes/buscar'
-import { Route as ComunidadesRouteImport } from './routes/comunidades'
-import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
-import { Route as CriarArtigoRouteImport } from './routes/criar-artigo'
-import { Route as EditarPerfilRouteImport } from './routes/editar-perfil'
+import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as EntrarRouteImport } from './routes/entrar'
-import { Route as EventosRouteImport } from './routes/eventos'
-import { Route as MensagensRouteImport } from './routes/mensagens'
-import { Route as NoticiasRouteImport } from './routes/noticias'
-import { Route as NotificacoesRouteImport } from './routes/notificacoes'
-import { Route as OportunidadesRouteImport } from './routes/oportunidades'
-import { Route as PrivacidadeRouteImport } from './routes/privacidade'
-import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
-import { Route as TermosRouteImport } from './routes/termos'
-import { Route as ArtigoSlugRouteImport } from './routes/artigo.$slug'
-import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
-import { Route as ComunidadeSlugRouteImport } from './routes/comunidade.$slug'
-import { Route as OportunidadeIdRouteImport } from './routes/oportunidade.$id'
-import { Route as PerfilUsernameRouteImport } from './routes/perfil.$username'
+import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
+import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
+import { Route as LayoutArtigosRouteImport } from './routes/_layout/artigos'
+import { Route as LayoutBuscarRouteImport } from './routes/_layout/buscar'
+import { Route as LayoutComunidadesRouteImport } from './routes/_layout/comunidades'
+import { Route as LayoutConfiguracoesRouteImport } from './routes/_layout/configuracoes'
+import { Route as LayoutCriarArtigoRouteImport } from './routes/_layout/criar-artigo'
+import { Route as LayoutEditarPerfilRouteImport } from './routes/_layout/editar-perfil'
+import { Route as LayoutEventosRouteImport } from './routes/_layout/eventos'
+import { Route as LayoutMensagensRouteImport } from './routes/_layout/mensagens'
+import { Route as LayoutNoticiasRouteImport } from './routes/_layout/noticias'
+import { Route as LayoutNotificacoesRouteImport } from './routes/_layout/notificacoes'
+import { Route as LayoutOportunidadesRouteImport } from './routes/_layout/oportunidades'
+import { Route as LayoutPrivacidadeRouteImport } from './routes/_layout/privacidade'
+import { Route as LayoutRecuperarSenhaRouteImport } from './routes/_layout/recuperar-senha'
+import { Route as LayoutTermosRouteImport } from './routes/_layout/termos'
+import { Route as LayoutArtigoSlugRouteImport } from './routes/_layout/artigo.$slug'
+import { Route as LayoutCategoriaSlugRouteImport } from './routes/_layout/categoria.$slug'
+import { Route as LayoutComunidadeSlugRouteImport } from './routes/_layout/comunidade.$slug'
+import { Route as LayoutOportunidadeIdRouteImport } from './routes/_layout/oportunidade.$id'
+import { Route as LayoutPerfilUsernameRouteImport } from './routes/_layout/perfil.$username'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ArtigosRoute = ArtigosRouteImport.update({
-  id: '/artigos',
-  path: '/artigos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BuscarRoute = BuscarRouteImport.update({
-  id: '/buscar',
-  path: '/buscar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ComunidadesRoute = ComunidadesRouteImport.update({
-  id: '/comunidades',
-  path: '/comunidades',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CriarArtigoRoute = CriarArtigoRouteImport.update({
-  id: '/criar-artigo',
-  path: '/criar-artigo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EditarPerfilRoute = EditarPerfilRouteImport.update({
-  id: '/editar-perfil',
-  path: '/editar-perfil',
+const LayoutRoute = LayoutRouteImport.update({
+  id: '/_layout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EntrarRoute = EntrarRouteImport.update({
@@ -78,157 +43,200 @@ const EntrarRoute = EntrarRouteImport.update({
   path: '/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EventosRoute = EventosRouteImport.update({
-  id: '/eventos',
-  path: '/eventos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MensagensRoute = MensagensRouteImport.update({
-  id: '/mensagens',
-  path: '/mensagens',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NoticiasRoute = NoticiasRouteImport.update({
-  id: '/noticias',
-  path: '/noticias',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const NotificacoesRoute = NotificacoesRouteImport.update({
-  id: '/notificacoes',
-  path: '/notificacoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OportunidadesRoute = OportunidadesRouteImport.update({
-  id: '/oportunidades',
-  path: '/oportunidades',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacidadeRoute = PrivacidadeRouteImport.update({
-  id: '/privacidade',
-  path: '/privacidade',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
-  id: '/recuperar-senha',
-  path: '/recuperar-senha',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const RedefinirSenhaRoute = RedefinirSenhaRouteImport.update({
   id: '/redefinir-senha',
   path: '/redefinir-senha',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermosRoute = TermosRouteImport.update({
+const LayoutIndexRoute = LayoutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutAdminRoute = LayoutAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutArtigosRoute = LayoutArtigosRouteImport.update({
+  id: '/artigos',
+  path: '/artigos',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutBuscarRoute = LayoutBuscarRouteImport.update({
+  id: '/buscar',
+  path: '/buscar',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutComunidadesRoute = LayoutComunidadesRouteImport.update({
+  id: '/comunidades',
+  path: '/comunidades',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutConfiguracoesRoute = LayoutConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutCriarArtigoRoute = LayoutCriarArtigoRouteImport.update({
+  id: '/criar-artigo',
+  path: '/criar-artigo',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutEditarPerfilRoute = LayoutEditarPerfilRouteImport.update({
+  id: '/editar-perfil',
+  path: '/editar-perfil',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutEventosRoute = LayoutEventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutMensagensRoute = LayoutMensagensRouteImport.update({
+  id: '/mensagens',
+  path: '/mensagens',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutNoticiasRoute = LayoutNoticiasRouteImport.update({
+  id: '/noticias',
+  path: '/noticias',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutNotificacoesRoute = LayoutNotificacoesRouteImport.update({
+  id: '/notificacoes',
+  path: '/notificacoes',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutOportunidadesRoute = LayoutOportunidadesRouteImport.update({
+  id: '/oportunidades',
+  path: '/oportunidades',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutPrivacidadeRoute = LayoutPrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutRecuperarSenhaRoute = LayoutRecuperarSenhaRouteImport.update({
+  id: '/recuperar-senha',
+  path: '/recuperar-senha',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutTermosRoute = LayoutTermosRouteImport.update({
   id: '/termos',
   path: '/termos',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
-const ArtigoSlugRoute = ArtigoSlugRouteImport.update({
+const LayoutArtigoSlugRoute = LayoutArtigoSlugRouteImport.update({
   id: '/artigo/$slug',
   path: '/artigo/$slug',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
-const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+const LayoutCategoriaSlugRoute = LayoutCategoriaSlugRouteImport.update({
   id: '/categoria/$slug',
   path: '/categoria/$slug',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
-const ComunidadeSlugRoute = ComunidadeSlugRouteImport.update({
+const LayoutComunidadeSlugRoute = LayoutComunidadeSlugRouteImport.update({
   id: '/comunidade/$slug',
   path: '/comunidade/$slug',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
-const OportunidadeIdRoute = OportunidadeIdRouteImport.update({
+const LayoutOportunidadeIdRoute = LayoutOportunidadeIdRouteImport.update({
   id: '/oportunidade/$id',
   path: '/oportunidade/$id',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
-const PerfilUsernameRoute = PerfilUsernameRouteImport.update({
+const LayoutPerfilUsernameRoute = LayoutPerfilUsernameRouteImport.update({
   id: '/perfil/$username',
   path: '/perfil/$username',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => LayoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/artigos': typeof ArtigosRoute
-  '/buscar': typeof BuscarRoute
-  '/comunidades': typeof ComunidadesRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/criar-artigo': typeof CriarArtigoRoute
-  '/editar-perfil': typeof EditarPerfilRoute
+  '/': typeof LayoutIndexRoute
   '/entrar': typeof EntrarRoute
-  '/eventos': typeof EventosRoute
-  '/mensagens': typeof MensagensRoute
-  '/noticias': typeof NoticiasRoute
-  '/notificacoes': typeof NotificacoesRoute
-  '/oportunidades': typeof OportunidadesRoute
-  '/privacidade': typeof PrivacidadeRoute
-  '/recuperar-senha': typeof RecuperarSenhaRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
-  '/termos': typeof TermosRoute
-  '/artigo/$slug': typeof ArtigoSlugRoute
-  '/categoria/$slug': typeof CategoriaSlugRoute
-  '/comunidade/$slug': typeof ComunidadeSlugRoute
-  '/oportunidade/$id': typeof OportunidadeIdRoute
-  '/perfil/$username': typeof PerfilUsernameRoute
+  '/admin': typeof LayoutAdminRoute
+  '/artigos': typeof LayoutArtigosRoute
+  '/buscar': typeof LayoutBuscarRoute
+  '/comunidades': typeof LayoutComunidadesRoute
+  '/configuracoes': typeof LayoutConfiguracoesRoute
+  '/criar-artigo': typeof LayoutCriarArtigoRoute
+  '/editar-perfil': typeof LayoutEditarPerfilRoute
+  '/eventos': typeof LayoutEventosRoute
+  '/mensagens': typeof LayoutMensagensRoute
+  '/noticias': typeof LayoutNoticiasRoute
+  '/notificacoes': typeof LayoutNotificacoesRoute
+  '/oportunidades': typeof LayoutOportunidadesRoute
+  '/privacidade': typeof LayoutPrivacidadeRoute
+  '/recuperar-senha': typeof LayoutRecuperarSenhaRoute
+  '/termos': typeof LayoutTermosRoute
+  '/artigo/$slug': typeof LayoutArtigoSlugRoute
+  '/categoria/$slug': typeof LayoutCategoriaSlugRoute
+  '/comunidade/$slug': typeof LayoutComunidadeSlugRoute
+  '/oportunidade/$id': typeof LayoutOportunidadeIdRoute
+  '/perfil/$username': typeof LayoutPerfilUsernameRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/artigos': typeof ArtigosRoute
-  '/buscar': typeof BuscarRoute
-  '/comunidades': typeof ComunidadesRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/criar-artigo': typeof CriarArtigoRoute
-  '/editar-perfil': typeof EditarPerfilRoute
   '/entrar': typeof EntrarRoute
-  '/eventos': typeof EventosRoute
-  '/mensagens': typeof MensagensRoute
-  '/noticias': typeof NoticiasRoute
-  '/notificacoes': typeof NotificacoesRoute
-  '/oportunidades': typeof OportunidadesRoute
-  '/privacidade': typeof PrivacidadeRoute
-  '/recuperar-senha': typeof RecuperarSenhaRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
-  '/termos': typeof TermosRoute
-  '/artigo/$slug': typeof ArtigoSlugRoute
-  '/categoria/$slug': typeof CategoriaSlugRoute
-  '/comunidade/$slug': typeof ComunidadeSlugRoute
-  '/oportunidade/$id': typeof OportunidadeIdRoute
-  '/perfil/$username': typeof PerfilUsernameRoute
+  '/admin': typeof LayoutAdminRoute
+  '/artigos': typeof LayoutArtigosRoute
+  '/buscar': typeof LayoutBuscarRoute
+  '/comunidades': typeof LayoutComunidadesRoute
+  '/configuracoes': typeof LayoutConfiguracoesRoute
+  '/criar-artigo': typeof LayoutCriarArtigoRoute
+  '/editar-perfil': typeof LayoutEditarPerfilRoute
+  '/eventos': typeof LayoutEventosRoute
+  '/mensagens': typeof LayoutMensagensRoute
+  '/noticias': typeof LayoutNoticiasRoute
+  '/notificacoes': typeof LayoutNotificacoesRoute
+  '/oportunidades': typeof LayoutOportunidadesRoute
+  '/privacidade': typeof LayoutPrivacidadeRoute
+  '/recuperar-senha': typeof LayoutRecuperarSenhaRoute
+  '/termos': typeof LayoutTermosRoute
+  '/': typeof LayoutIndexRoute
+  '/artigo/$slug': typeof LayoutArtigoSlugRoute
+  '/categoria/$slug': typeof LayoutCategoriaSlugRoute
+  '/comunidade/$slug': typeof LayoutComunidadeSlugRoute
+  '/oportunidade/$id': typeof LayoutOportunidadeIdRoute
+  '/perfil/$username': typeof LayoutPerfilUsernameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
-  '/artigos': typeof ArtigosRoute
-  '/buscar': typeof BuscarRoute
-  '/comunidades': typeof ComunidadesRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/criar-artigo': typeof CriarArtigoRoute
-  '/editar-perfil': typeof EditarPerfilRoute
+  '/_layout': typeof LayoutRouteWithChildren
   '/entrar': typeof EntrarRoute
-  '/eventos': typeof EventosRoute
-  '/mensagens': typeof MensagensRoute
-  '/noticias': typeof NoticiasRoute
-  '/notificacoes': typeof NotificacoesRoute
-  '/oportunidades': typeof OportunidadesRoute
-  '/privacidade': typeof PrivacidadeRoute
-  '/recuperar-senha': typeof RecuperarSenhaRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
-  '/termos': typeof TermosRoute
-  '/artigo/$slug': typeof ArtigoSlugRoute
-  '/categoria/$slug': typeof CategoriaSlugRoute
-  '/comunidade/$slug': typeof ComunidadeSlugRoute
-  '/oportunidade/$id': typeof OportunidadeIdRoute
-  '/perfil/$username': typeof PerfilUsernameRoute
+  '/_layout/admin': typeof LayoutAdminRoute
+  '/_layout/artigos': typeof LayoutArtigosRoute
+  '/_layout/buscar': typeof LayoutBuscarRoute
+  '/_layout/comunidades': typeof LayoutComunidadesRoute
+  '/_layout/configuracoes': typeof LayoutConfiguracoesRoute
+  '/_layout/criar-artigo': typeof LayoutCriarArtigoRoute
+  '/_layout/editar-perfil': typeof LayoutEditarPerfilRoute
+  '/_layout/eventos': typeof LayoutEventosRoute
+  '/_layout/mensagens': typeof LayoutMensagensRoute
+  '/_layout/noticias': typeof LayoutNoticiasRoute
+  '/_layout/notificacoes': typeof LayoutNotificacoesRoute
+  '/_layout/oportunidades': typeof LayoutOportunidadesRoute
+  '/_layout/privacidade': typeof LayoutPrivacidadeRoute
+  '/_layout/recuperar-senha': typeof LayoutRecuperarSenhaRoute
+  '/_layout/termos': typeof LayoutTermosRoute
+  '/_layout/': typeof LayoutIndexRoute
+  '/_layout/artigo/$slug': typeof LayoutArtigoSlugRoute
+  '/_layout/categoria/$slug': typeof LayoutCategoriaSlugRoute
+  '/_layout/comunidade/$slug': typeof LayoutComunidadeSlugRoute
+  '/_layout/oportunidade/$id': typeof LayoutOportunidadeIdRoute
+  '/_layout/perfil/$username': typeof LayoutPerfilUsernameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/entrar'
+    | '/redefinir-senha'
     | '/admin'
     | '/artigos'
     | '/buscar'
@@ -236,7 +244,6 @@ export interface FileRouteTypes {
     | '/configuracoes'
     | '/criar-artigo'
     | '/editar-perfil'
-    | '/entrar'
     | '/eventos'
     | '/mensagens'
     | '/noticias'
@@ -244,7 +251,6 @@ export interface FileRouteTypes {
     | '/oportunidades'
     | '/privacidade'
     | '/recuperar-senha'
-    | '/redefinir-senha'
     | '/termos'
     | '/artigo/$slug'
     | '/categoria/$slug'
@@ -253,7 +259,8 @@ export interface FileRouteTypes {
     | '/perfil/$username'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/entrar'
+    | '/redefinir-senha'
     | '/admin'
     | '/artigos'
     | '/buscar'
@@ -261,7 +268,6 @@ export interface FileRouteTypes {
     | '/configuracoes'
     | '/criar-artigo'
     | '/editar-perfil'
-    | '/entrar'
     | '/eventos'
     | '/mensagens'
     | '/noticias'
@@ -269,8 +275,8 @@ export interface FileRouteTypes {
     | '/oportunidades'
     | '/privacidade'
     | '/recuperar-senha'
-    | '/redefinir-senha'
     | '/termos'
+    | '/'
     | '/artigo/$slug'
     | '/categoria/$slug'
     | '/comunidade/$slug'
@@ -278,113 +284,45 @@ export interface FileRouteTypes {
     | '/perfil/$username'
   id:
     | '__root__'
-    | '/'
-    | '/admin'
-    | '/artigos'
-    | '/buscar'
-    | '/comunidades'
-    | '/configuracoes'
-    | '/criar-artigo'
-    | '/editar-perfil'
+    | '/_layout'
     | '/entrar'
-    | '/eventos'
-    | '/mensagens'
-    | '/noticias'
-    | '/notificacoes'
-    | '/oportunidades'
-    | '/privacidade'
-    | '/recuperar-senha'
     | '/redefinir-senha'
-    | '/termos'
-    | '/artigo/$slug'
-    | '/categoria/$slug'
-    | '/comunidade/$slug'
-    | '/oportunidade/$id'
-    | '/perfil/$username'
+    | '/_layout/admin'
+    | '/_layout/artigos'
+    | '/_layout/buscar'
+    | '/_layout/comunidades'
+    | '/_layout/configuracoes'
+    | '/_layout/criar-artigo'
+    | '/_layout/editar-perfil'
+    | '/_layout/eventos'
+    | '/_layout/mensagens'
+    | '/_layout/noticias'
+    | '/_layout/notificacoes'
+    | '/_layout/oportunidades'
+    | '/_layout/privacidade'
+    | '/_layout/recuperar-senha'
+    | '/_layout/termos'
+    | '/_layout/'
+    | '/_layout/artigo/$slug'
+    | '/_layout/categoria/$slug'
+    | '/_layout/comunidade/$slug'
+    | '/_layout/oportunidade/$id'
+    | '/_layout/perfil/$username'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
-  ArtigosRoute: typeof ArtigosRoute
-  BuscarRoute: typeof BuscarRoute
-  ComunidadesRoute: typeof ComunidadesRoute
-  ConfiguracoesRoute: typeof ConfiguracoesRoute
-  CriarArtigoRoute: typeof CriarArtigoRoute
-  EditarPerfilRoute: typeof EditarPerfilRoute
+  LayoutRoute: typeof LayoutRouteWithChildren
   EntrarRoute: typeof EntrarRoute
-  EventosRoute: typeof EventosRoute
-  MensagensRoute: typeof MensagensRoute
-  NoticiasRoute: typeof NoticiasRoute
-  NotificacoesRoute: typeof NotificacoesRoute
-  OportunidadesRoute: typeof OportunidadesRoute
-  PrivacidadeRoute: typeof PrivacidadeRoute
-  RecuperarSenhaRoute: typeof RecuperarSenhaRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
-  TermosRoute: typeof TermosRoute
-  ArtigoSlugRoute: typeof ArtigoSlugRoute
-  CategoriaSlugRoute: typeof CategoriaSlugRoute
-  ComunidadeSlugRoute: typeof ComunidadeSlugRoute
-  OportunidadeIdRoute: typeof OportunidadeIdRoute
-  PerfilUsernameRoute: typeof PerfilUsernameRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
+    '/_layout': {
+      id: '/_layout'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/artigos': {
-      id: '/artigos'
-      path: '/artigos'
-      fullPath: '/artigos'
-      preLoaderRoute: typeof ArtigosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/buscar': {
-      id: '/buscar'
-      path: '/buscar'
-      fullPath: '/buscar'
-      preLoaderRoute: typeof BuscarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/comunidades': {
-      id: '/comunidades'
-      path: '/comunidades'
-      fullPath: '/comunidades'
-      preLoaderRoute: typeof ComunidadesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/configuracoes': {
-      id: '/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/configuracoes'
-      preLoaderRoute: typeof ConfiguracoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/criar-artigo': {
-      id: '/criar-artigo'
-      path: '/criar-artigo'
-      fullPath: '/criar-artigo'
-      preLoaderRoute: typeof CriarArtigoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/editar-perfil': {
-      id: '/editar-perfil'
-      path: '/editar-perfil'
-      fullPath: '/editar-perfil'
-      preLoaderRoute: typeof EditarPerfilRouteImport
+      preLoaderRoute: typeof LayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/entrar': {
@@ -394,55 +332,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/eventos': {
-      id: '/eventos'
-      path: '/eventos'
-      fullPath: '/eventos'
-      preLoaderRoute: typeof EventosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mensagens': {
-      id: '/mensagens'
-      path: '/mensagens'
-      fullPath: '/mensagens'
-      preLoaderRoute: typeof MensagensRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/noticias': {
-      id: '/noticias'
-      path: '/noticias'
-      fullPath: '/noticias'
-      preLoaderRoute: typeof NoticiasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/notificacoes': {
-      id: '/notificacoes'
-      path: '/notificacoes'
-      fullPath: '/notificacoes'
-      preLoaderRoute: typeof NotificacoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oportunidades': {
-      id: '/oportunidades'
-      path: '/oportunidades'
-      fullPath: '/oportunidades'
-      preLoaderRoute: typeof OportunidadesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacidade': {
-      id: '/privacidade'
-      path: '/privacidade'
-      fullPath: '/privacidade'
-      preLoaderRoute: typeof PrivacidadeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/recuperar-senha': {
-      id: '/recuperar-senha'
-      path: '/recuperar-senha'
-      fullPath: '/recuperar-senha'
-      preLoaderRoute: typeof RecuperarSenhaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/redefinir-senha': {
       id: '/redefinir-senha'
       path: '/redefinir-senha'
@@ -450,75 +339,211 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RedefinirSenhaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/termos': {
-      id: '/termos'
+    '/_layout/': {
+      id: '/_layout/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof LayoutIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/admin': {
+      id: '/_layout/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof LayoutAdminRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/artigos': {
+      id: '/_layout/artigos'
+      path: '/artigos'
+      fullPath: '/artigos'
+      preLoaderRoute: typeof LayoutArtigosRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/buscar': {
+      id: '/_layout/buscar'
+      path: '/buscar'
+      fullPath: '/buscar'
+      preLoaderRoute: typeof LayoutBuscarRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/comunidades': {
+      id: '/_layout/comunidades'
+      path: '/comunidades'
+      fullPath: '/comunidades'
+      preLoaderRoute: typeof LayoutComunidadesRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/configuracoes': {
+      id: '/_layout/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof LayoutConfiguracoesRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/criar-artigo': {
+      id: '/_layout/criar-artigo'
+      path: '/criar-artigo'
+      fullPath: '/criar-artigo'
+      preLoaderRoute: typeof LayoutCriarArtigoRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/editar-perfil': {
+      id: '/_layout/editar-perfil'
+      path: '/editar-perfil'
+      fullPath: '/editar-perfil'
+      preLoaderRoute: typeof LayoutEditarPerfilRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/eventos': {
+      id: '/_layout/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof LayoutEventosRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/mensagens': {
+      id: '/_layout/mensagens'
+      path: '/mensagens'
+      fullPath: '/mensagens'
+      preLoaderRoute: typeof LayoutMensagensRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/noticias': {
+      id: '/_layout/noticias'
+      path: '/noticias'
+      fullPath: '/noticias'
+      preLoaderRoute: typeof LayoutNoticiasRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/notificacoes': {
+      id: '/_layout/notificacoes'
+      path: '/notificacoes'
+      fullPath: '/notificacoes'
+      preLoaderRoute: typeof LayoutNotificacoesRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/oportunidades': {
+      id: '/_layout/oportunidades'
+      path: '/oportunidades'
+      fullPath: '/oportunidades'
+      preLoaderRoute: typeof LayoutOportunidadesRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/privacidade': {
+      id: '/_layout/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof LayoutPrivacidadeRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/recuperar-senha': {
+      id: '/_layout/recuperar-senha'
+      path: '/recuperar-senha'
+      fullPath: '/recuperar-senha'
+      preLoaderRoute: typeof LayoutRecuperarSenhaRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/termos': {
+      id: '/_layout/termos'
       path: '/termos'
       fullPath: '/termos'
-      preLoaderRoute: typeof TermosRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutTermosRouteImport
+      parentRoute: typeof LayoutRoute
     }
-    '/artigo/$slug': {
-      id: '/artigo/$slug'
+    '/_layout/artigo/$slug': {
+      id: '/_layout/artigo/$slug'
       path: '/artigo/$slug'
       fullPath: '/artigo/$slug'
-      preLoaderRoute: typeof ArtigoSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutArtigoSlugRouteImport
+      parentRoute: typeof LayoutRoute
     }
-    '/categoria/$slug': {
-      id: '/categoria/$slug'
+    '/_layout/categoria/$slug': {
+      id: '/_layout/categoria/$slug'
       path: '/categoria/$slug'
       fullPath: '/categoria/$slug'
-      preLoaderRoute: typeof CategoriaSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutCategoriaSlugRouteImport
+      parentRoute: typeof LayoutRoute
     }
-    '/comunidade/$slug': {
-      id: '/comunidade/$slug'
+    '/_layout/comunidade/$slug': {
+      id: '/_layout/comunidade/$slug'
       path: '/comunidade/$slug'
       fullPath: '/comunidade/$slug'
-      preLoaderRoute: typeof ComunidadeSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutComunidadeSlugRouteImport
+      parentRoute: typeof LayoutRoute
     }
-    '/oportunidade/$id': {
-      id: '/oportunidade/$id'
+    '/_layout/oportunidade/$id': {
+      id: '/_layout/oportunidade/$id'
       path: '/oportunidade/$id'
       fullPath: '/oportunidade/$id'
-      preLoaderRoute: typeof OportunidadeIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutOportunidadeIdRouteImport
+      parentRoute: typeof LayoutRoute
     }
-    '/perfil/$username': {
-      id: '/perfil/$username'
+    '/_layout/perfil/$username': {
+      id: '/_layout/perfil/$username'
       path: '/perfil/$username'
       fullPath: '/perfil/$username'
-      preLoaderRoute: typeof PerfilUsernameRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof LayoutPerfilUsernameRouteImport
+      parentRoute: typeof LayoutRoute
     }
   }
 }
 
+interface LayoutRouteChildren {
+  LayoutAdminRoute: typeof LayoutAdminRoute
+  LayoutArtigosRoute: typeof LayoutArtigosRoute
+  LayoutBuscarRoute: typeof LayoutBuscarRoute
+  LayoutComunidadesRoute: typeof LayoutComunidadesRoute
+  LayoutConfiguracoesRoute: typeof LayoutConfiguracoesRoute
+  LayoutCriarArtigoRoute: typeof LayoutCriarArtigoRoute
+  LayoutEditarPerfilRoute: typeof LayoutEditarPerfilRoute
+  LayoutEventosRoute: typeof LayoutEventosRoute
+  LayoutMensagensRoute: typeof LayoutMensagensRoute
+  LayoutNoticiasRoute: typeof LayoutNoticiasRoute
+  LayoutNotificacoesRoute: typeof LayoutNotificacoesRoute
+  LayoutOportunidadesRoute: typeof LayoutOportunidadesRoute
+  LayoutPrivacidadeRoute: typeof LayoutPrivacidadeRoute
+  LayoutRecuperarSenhaRoute: typeof LayoutRecuperarSenhaRoute
+  LayoutTermosRoute: typeof LayoutTermosRoute
+  LayoutIndexRoute: typeof LayoutIndexRoute
+  LayoutArtigoSlugRoute: typeof LayoutArtigoSlugRoute
+  LayoutCategoriaSlugRoute: typeof LayoutCategoriaSlugRoute
+  LayoutComunidadeSlugRoute: typeof LayoutComunidadeSlugRoute
+  LayoutOportunidadeIdRoute: typeof LayoutOportunidadeIdRoute
+  LayoutPerfilUsernameRoute: typeof LayoutPerfilUsernameRoute
+}
+
+const LayoutRouteChildren: LayoutRouteChildren = {
+  LayoutAdminRoute: LayoutAdminRoute,
+  LayoutArtigosRoute: LayoutArtigosRoute,
+  LayoutBuscarRoute: LayoutBuscarRoute,
+  LayoutComunidadesRoute: LayoutComunidadesRoute,
+  LayoutConfiguracoesRoute: LayoutConfiguracoesRoute,
+  LayoutCriarArtigoRoute: LayoutCriarArtigoRoute,
+  LayoutEditarPerfilRoute: LayoutEditarPerfilRoute,
+  LayoutEventosRoute: LayoutEventosRoute,
+  LayoutMensagensRoute: LayoutMensagensRoute,
+  LayoutNoticiasRoute: LayoutNoticiasRoute,
+  LayoutNotificacoesRoute: LayoutNotificacoesRoute,
+  LayoutOportunidadesRoute: LayoutOportunidadesRoute,
+  LayoutPrivacidadeRoute: LayoutPrivacidadeRoute,
+  LayoutRecuperarSenhaRoute: LayoutRecuperarSenhaRoute,
+  LayoutTermosRoute: LayoutTermosRoute,
+  LayoutIndexRoute: LayoutIndexRoute,
+  LayoutArtigoSlugRoute: LayoutArtigoSlugRoute,
+  LayoutCategoriaSlugRoute: LayoutCategoriaSlugRoute,
+  LayoutComunidadeSlugRoute: LayoutComunidadeSlugRoute,
+  LayoutOportunidadeIdRoute: LayoutOportunidadeIdRoute,
+  LayoutPerfilUsernameRoute: LayoutPerfilUsernameRoute,
+}
+
+const LayoutRouteWithChildren =
+  LayoutRoute._addFileChildren(LayoutRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
-  ArtigosRoute: ArtigosRoute,
-  BuscarRoute: BuscarRoute,
-  ComunidadesRoute: ComunidadesRoute,
-  ConfiguracoesRoute: ConfiguracoesRoute,
-  CriarArtigoRoute: CriarArtigoRoute,
-  EditarPerfilRoute: EditarPerfilRoute,
+  LayoutRoute: LayoutRouteWithChildren,
   EntrarRoute: EntrarRoute,
-  EventosRoute: EventosRoute,
-  MensagensRoute: MensagensRoute,
-  NoticiasRoute: NoticiasRoute,
-  NotificacoesRoute: NotificacoesRoute,
-  OportunidadesRoute: OportunidadesRoute,
-  PrivacidadeRoute: PrivacidadeRoute,
-  RecuperarSenhaRoute: RecuperarSenhaRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
-  TermosRoute: TermosRoute,
-  ArtigoSlugRoute: ArtigoSlugRoute,
-  CategoriaSlugRoute: CategoriaSlugRoute,
-  ComunidadeSlugRoute: ComunidadeSlugRoute,
-  OportunidadeIdRoute: OportunidadeIdRoute,
-  PerfilUsernameRoute: PerfilUsernameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

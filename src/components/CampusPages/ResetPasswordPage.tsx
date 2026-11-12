@@ -1,6 +1,5 @@
 import { useState, SubmitEvent } from "react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
 import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { BackButton } from "@/components/CampusContent/BackButton";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,7 +21,7 @@ export function ResetPasswordPage() {
     else toast.success("Confira sua caixa de entrada para recuperar sua senha.");
   }
   return (
-    <AppShell>
+    <>
       <div className="mx-auto max-w-md">
         <BackButton fallbackTo="/" />
         <PageHeading title="Recuperar senha" />
@@ -40,6 +39,6 @@ export function ResetPasswordPage() {
           </Button>
         </form>
       </div>
-    </AppShell>
+    </>
   );
 }

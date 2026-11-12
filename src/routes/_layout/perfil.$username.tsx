@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ProfilePage } from "@/components/CampusPages/ProfilePage";
 
-export const Route = createFileRoute("/perfil/$username")({
+export const Route = createFileRoute("/_layout/perfil/$username")({
   head: () => ({
     meta: [
       { title: "Perfil — InfoCampus" },

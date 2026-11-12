@@ -1,10 +1,9 @@
-import { AppShell } from "@/components/AppShell";
 import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { BackButton } from "@/components/CampusContent/BackButton";
 
 export function LegalPage({ kind }: { kind: "termos" | "privacidade" }) {
   return (
-    <AppShell>
+    <>
       <div className="mx-auto max-w-2xl">
         <BackButton fallbackTo="/" />
         <PageHeading title={kind === "termos" ? "Termos de uso" : "Política de privacidade"} />
@@ -19,6 +18,6 @@ export function LegalPage({ kind }: { kind: "termos" | "privacidade" }) {
           ou exclusão de informações, entre em contato com a administração da comunidade.
         </p>
       </div>
-    </AppShell>
+    </>
   );
 }

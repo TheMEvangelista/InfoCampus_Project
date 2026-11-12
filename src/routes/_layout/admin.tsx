@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AdminPage } from "@/components/CampusPages/AdminPage";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/_layout/admin")({
   head: () => ({
     meta: [
       { title: "Painel admin — InfoCampus" },

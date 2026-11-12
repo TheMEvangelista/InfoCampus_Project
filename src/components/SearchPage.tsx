@@ -2,7 +2,6 @@ import { useState, type SubmitEvent } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
-import { AppShell } from "@/components/AppShell";
 import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { BackButton } from "@/components/CampusContent/BackButton";
 import { Button } from "@/components/ui/button";
@@ -55,7 +54,7 @@ export function SearchPage() {
   const items = result.data?.items ?? [];
 
   return (
-    <AppShell>
+    <>
       <div className="space-y-6">
         <div>
           <BackButton fallbackTo="/" />
@@ -194,6 +193,6 @@ export function SearchPage() {
           </div>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

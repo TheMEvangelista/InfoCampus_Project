@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/AppShell";
 import { ArticleCard, BackButton, Empty, PageHeading } from "@/components/CampusContent";
 import { useCampusData } from "@/hooks/useCampusData";
 
@@ -7,7 +6,7 @@ export function CategoryPage({ slug }: { slug: string }) {
   const category = categories.data?.find((c) => c.slug === slug);
   const filtered = articles.data?.filter((a) => a.categories?.slug === slug);
   return (
-    <AppShell>
+    <>
       <BackButton fallbackTo="/noticias" />
       <PageHeading title={category?.name ?? "Categoria"} />
       <div className="grid gap-4 sm:grid-cols-2">
@@ -16,6 +15,6 @@ export function CategoryPage({ slug }: { slug: string }) {
         ))}
         {filtered?.length === 0 && <Empty />}
       </div>
-    </AppShell>
+    </>
   );
 }

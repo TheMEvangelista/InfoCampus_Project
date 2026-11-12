@@ -68,6 +68,7 @@ export function AppShell({
   const { data: profile } = useProfile();
   const { data: unread } = useUnreadCount();
   const isDesktop = useIsDesktop();
+  const isImmersive = immersive || pathname.startsWith("/mensagens");
   const { mobileOpen, collapsed, toggleSidebar, closeMobileSidebar, collapseSidebar } =
     useSidebarControls(isDesktop);
   const openSearchResult = useOpenSearchResult(term, () => setMobileSearchOpen(false));
@@ -90,7 +91,7 @@ export function AppShell({
 
   return (
     <div
-      className={immersive ? "h-dvh overflow-hidden bg-background" : "min-h-screen bg-background"}
+      className={isImmersive ? "h-dvh overflow-hidden bg-background" : "min-h-screen bg-background"}
     >
       <header
         ref={headerRef}
@@ -318,8 +319,8 @@ export function AppShell({
           </div>
         </div>
 
-        <main className={cn("min-w-0 flex-1", immersive && "h-full min-h-0")}>
-          {!immersive && <div aria-hidden="true" className="h-18 sm:hidden" />}
+        <main className={cn("min-w-0 flex-1", isImmersive && "h-full min-h-0")}>
+          {!isImmersive && <div aria-hidden="true" className="h-18 sm:hidden" />}
           {children}
         </main>
 
@@ -345,7 +346,7 @@ export function AppShell({
         })}
       </nav>
 
-      {!immersive && (
+      {!isImmersive && (
         <footer className="border-t border-border px-3 pt-6 pb-24 text-center text-xs text-muted-foreground lg:px-0 lg:pb-6">
           InfoCampus · Comunidade acadêmica do IFMA ·{" "}
           <Link to="/termos" className="underline">

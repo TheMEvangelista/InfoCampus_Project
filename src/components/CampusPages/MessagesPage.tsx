@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/AppShell";
 import { BackButton, PageHeading } from "@/components/CampusContent";
 import { LoginPrompt } from "@/components/CampusPages/LoginPrompt";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -333,7 +332,7 @@ export function MessagesPage() {
   }
 
   return (
-    <AppShell immersive>
+    <>
       <div className="flex h-full min-h-0 flex-col px-1 md:px-0">
         <div className="shrink-0 pt-1 md:pt-4">
           <BackButton fallbackTo="/" />
@@ -532,6 +531,6 @@ export function MessagesPage() {
           </main>
         )}
       </div>
-    </AppShell>
+    </>
   );
 }

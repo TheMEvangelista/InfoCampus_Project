@@ -17,7 +17,6 @@ import {
   AtSign,
 } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
 import { Empty, PostCard } from "@/components/CampusContent";
 import { Composer } from "@/components/CampusContent/Composer";
 import { useAuth, useProfile } from "@/lib/auth";
@@ -181,7 +180,7 @@ export function ProfilePage({ username }: { username: string }) {
   });
 
   return (
-    <AppShell>
+    <>
       {!profile ? (
         <Empty text={isLoading ? "Carregando perfil..." : "Perfil não encontrado."} />
       ) : (
@@ -454,6 +453,6 @@ export function ProfilePage({ username }: { username: string }) {
           </div>
         </>
       )}
-    </AppShell>
+    </>
   );
 }

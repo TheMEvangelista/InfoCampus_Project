@@ -2,7 +2,6 @@ import { useState, SubmitEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
 import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { BackButton } from "@/components/CampusContent/BackButton";
 import { content } from "@/lib/content";
@@ -63,7 +62,7 @@ export function WriteArticlePage() {
     }
   }
   return (
-    <AppShell>
+    <>
       <BackButton fallbackTo="/" />
       <PageHeading title="Escrever artigo" />
       {!user ? (
@@ -106,6 +105,6 @@ export function WriteArticlePage() {
           </Button>
         </form>
       )}
-    </AppShell>
+    </>
   );
 }

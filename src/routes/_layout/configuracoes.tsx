@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SettingsPage } from "@/components/CampusPages/SettingsPage";
 
-export const Route = createFileRoute("/configuracoes")({
+export const Route = createFileRoute("/_layout/configuracoes")({
   head: () => ({
     meta: [
       { title: "Configurações — InfoCampus" },

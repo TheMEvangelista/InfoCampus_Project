@@ -1,4 +1,3 @@
-import { AppShell } from "@/components/AppShell";
 import { BackButton, Empty, PageHeading } from "@/components/CampusContent";
 import { EventDetailsDialog } from "@/components/CampusContent/EventDetailsDialog";
 import { Calendar } from "@/components/ui/calendar";
@@ -87,7 +86,7 @@ export function EventsPage() {
   }
 
   return (
-    <AppShell>
+    <>
       <div
         ref={pageScrollRef}
         className="h-full min-h-0 overflow-y-auto pb-20 scrollbar-none lg:pb-4"
@@ -291,6 +290,6 @@ export function EventsPage() {
       </div>
 
       <EventDetailsDialog event={activeEvent} onClose={() => setActiveEvent(null)} />
-    </AppShell>
+    </>
   );
 }

@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Users, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
 import { PostCard } from "@/components/CampusContent/PostCard";
 import { Composer } from "@/components/CampusContent/Composer";
 import { BackButton } from "@/components/CampusContent/BackButton";
@@ -50,25 +49,20 @@ export function CommunityPage({ slug }: { slug: string }) {
 
   if (communities.isLoading)
     return (
-      <AppShell>
-        <p className="py-16 text-center text-muted-foreground">Carregando comunidade...</p>
-      </AppShell>
+      <p className="py-16 text-center text-muted-foreground">Carregando comunidade...</p>
     );
   if (!community)
     return (
-      <AppShell>
-        <div className="py-16 text-center">
-          <h1 className="text-xl font-bold">Comunidade não encontrada</h1>
-          <Link to="/comunidades" className="mt-3 inline-block text-primary underline">
-            Voltar às comunidades
-          </Link>
-        </div>
-      </AppShell>
+      <div className="py-16 text-center">
+        <h1 className="text-xl font-bold">Comunidade não encontrada</h1>
+        <Link to="/comunidades" className="mt-3 inline-block text-primary underline">
+          Voltar às comunidades
+        </Link>
+      </div>
     );
 
   return (
-    <AppShell>
-      <div className="mx-auto max-w-5xl space-y-5 pb-12">
+    <div className="mx-auto max-w-5xl space-y-5 pb-12">
         <BackButton fallbackTo="/comunidades" label="Voltar" />
         <section className="overflow-hidden rounded-md border border-border bg-card shadow-card">
           <div className="relative h-40 overflow-hidden bg-linear-to-br from-emerald-800 via-teal-700 to-sky-700 sm:h-56">
@@ -176,6 +170,5 @@ export function CommunityPage({ slug }: { slug: string }) {
           </aside>
         </div>
       </div>
-    </AppShell>
   );
 }

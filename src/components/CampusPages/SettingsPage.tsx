@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
 import { BackButton } from "@/components/CampusContent/BackButton";
 import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { useAuth } from "@/lib/auth";
@@ -37,7 +36,7 @@ export function SettingsPage() {
     else { toast.success("Senha atualizada!"); formElement.reset(); }
   }
 
-  return <AppShell>
+  return <>
     <BackButton />
     <PageHeading title="Configurações" />
     {!user ? <LoginPrompt /> : <div className="rounded-xl border border-border bg-card p-4 shadow-card sm:p-6">
@@ -61,5 +60,5 @@ export function SettingsPage() {
         <div className="flex justify-end border-t border-border pt-4"><Button type="button" variant="destructive" disabled={!deleteConfirmed}>Excluir conta</Button></div>
       </div>}
     </div>}
-  </AppShell>;
+  </>;
 }

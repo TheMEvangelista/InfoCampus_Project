@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { NotificationsPage } from "@/components/CampusPages/NotificationsPage";
 
-export const Route = createFileRoute("/notificacoes")({
+export const Route = createFileRoute("/_layout/notificacoes")({
   head: () => ({
     meta: [
       { title: "Notificações — InfoCampus" },

@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Send } from "lucide-react";
-import { AppShell } from "@/components/AppShell";
 import { BackButton, Empty, SectionHeading, articleImage } from "@/components/CampusContent";
 import { useAuth } from "@/lib/auth";
 import { safeUrl } from "@/lib/url";
@@ -58,7 +57,7 @@ export function ArticlePage({ slug }: { slug: string }) {
     }
   }
   return (
-    <AppShell>
+    <>
       {!article ? (
         <Empty text="Artigo não encontrado." />
       ) : (
@@ -129,6 +128,6 @@ export function ArticlePage({ slug }: { slug: string }) {
           </div>
         </article>
       )}
-    </AppShell>
+    </>
   );
 }

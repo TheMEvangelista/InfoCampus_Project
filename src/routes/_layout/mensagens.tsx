@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MessagesPage } from "@/components/CampusPages/MessagesPage";
 
-export const Route = createFileRoute("/mensagens")({
+export const Route = createFileRoute("/_layout/mensagens")({
   validateSearch: (search: Record<string, unknown>) => ({
     para: typeof search["para"] === "string" ? search["para"].slice(0, 40) : undefined,
   }),

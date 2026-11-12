@@ -1,6 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { AppShell } from "@/components/AppShell";
 import { BackButton, Empty, PageHeading, SectionHeading } from "@/components/CampusContent";
 import { content } from "@/lib/content";
 import { useAuth, useIsStaff } from "@/lib/auth";
@@ -62,7 +61,7 @@ export function AdminPage() {
     queryClient.invalidateQueries({ queryKey: ["articles"] });
   }
   return (
-    <AppShell>
+    <>
       <BackButton fallbackTo="/" />
       <PageHeading title="Painel admin" />
       {!user ? (
@@ -120,6 +119,6 @@ export function AdminPage() {
       ) : (
         <Empty text="Você não tem permissão para acessar este painel." />
       )}
-    </AppShell>
+    </>
   );
 }

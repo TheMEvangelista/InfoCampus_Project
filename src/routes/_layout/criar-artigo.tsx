@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { WriteArticlePage } from "@/components/CampusPages/WriteArticlePage";
 
-export const Route = createFileRoute("/criar-artigo")({
+export const Route = createFileRoute("/_layout/criar-artigo")({
   head: () => ({
     meta: [
       { title: "Escrever artigo — InfoCampus" },
