@@ -20,10 +20,10 @@ import { useAuth, useProfile } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { safeUrl } from "@/lib/url";
 import { Logo } from "@/components/Logo";
-import { Button } from "@/components/UI/button";
-import { Input } from "@/components/UI/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/UI/avatar";
-import { Badge } from "@/components/UI/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +31,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/UI/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { SidebarNav } from "./SidebarNav";
 import { useIsDesktop } from "./functions/useIsDesktop";

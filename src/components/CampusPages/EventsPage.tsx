@@ -1,7 +1,7 @@
 import { AppShell } from "@/components/AppShell";
 import { BackButton, Empty, PageHeading } from "@/components/CampusContent";
 import { EventDetailsDialog } from "@/components/CampusContent/EventDetailsDialog";
-import { Calendar } from "@/components/UI/calendar";
+import { Calendar } from "@/components/ui/calendar";
 import { useCampusData } from "@/hooks/useCampusData";
 import { createCalendarEntries } from "@/lib/sample-events";
 import { getEventCategory, eventCategoryStyles, type CategorizedEvent } from "@/lib/event-category";

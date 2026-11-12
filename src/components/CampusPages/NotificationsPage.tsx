@@ -6,10 +6,10 @@ import { Empty, PageHeading } from "@/components/CampusContent";
 import { BackButton } from "@/components/CampusContent/BackButton";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/UI/button";
-import { Avatar, AvatarFallback } from "@/components/UI/avatar";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { LoginPrompt } from "./LoginPrompt";
-import { Checkbox } from "@/components/UI/checkbox";
+import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 
 type Filter = "all" | "solicitacao" | "mensagem" | "publicacao";

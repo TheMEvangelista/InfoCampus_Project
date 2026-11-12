@@ -5,8 +5,8 @@ import { Search, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { BackButton } from "@/components/CampusContent/BackButton";
-import { Button } from "@/components/UI/button";
-import { Input } from "@/components/UI/input";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   normalizeKind,
   normalizePage,

@@ -1,10 +1,10 @@
 import { AppShell } from "@/components/AppShell";
 import { BackButton, PageHeading } from "@/components/CampusContent";
 import { LoginPrompt } from "@/components/CampusPages/LoginPrompt";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/UI/avatar";
-import { Button } from "@/components/UI/button";
-import { Input } from "@/components/UI/input";
-import { Textarea } from "@/components/UI/textarea";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useProfile } from "@/lib/auth";
 import { safeUrl } from "@/lib/url";

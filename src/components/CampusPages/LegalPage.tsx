@@ -14,9 +14,9 @@ export function LegalPage({ kind }: { kind: "termos" | "privacidade" }) {
           e não divulgue dados pessoais de terceiros.
         </p>
         <p className="mt-4 text-sm leading-7 text-muted-foreground">
-          As informaÃ§ões do seu perfil e as publicaÃ§ões são visíveis para outras pessoas.
+          As informações do seu perfil e as publicações são visíveis para outras pessoas.
           Mensagens privadas são acessíveis apenas às pessoas envolvidas. Para solicitar alteração
-          ou exclusão de informaÃ§ões, entre em contato com a administração da comunidade.
+          ou exclusão de informações, entre em contato com a administração da comunidade.
         </p>
       </div>
     </AppShell>

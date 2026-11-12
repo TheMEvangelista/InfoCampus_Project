@@ -9,9 +9,10 @@ import {
   NewsArticleCard,
   PostCard,
   SectionHeading,
+  articleImage,
 } from "@/components/CampusContent";
 import { dateLong, dayMonth } from "@/lib/format";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 import { useCampusData } from "@/hooks/useCampusData";
 import { useAuth } from "@/lib/auth";
 import { createCalendarEntries } from "@/lib/sample-events";
@@ -20,7 +21,6 @@ import { EventDetailsDialog } from "@/components/CampusContent/EventDetailsDialo
 
 import campusStudents from "@/assets/Images/Image-1.jpg";
 import campusOpportunity from "@/assets/Images/Image-2.jpg";
-import { Article } from "@/lib/content";
 import { safeUrl } from "@/lib/url";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -274,9 +274,6 @@ export function HomePage() {
       </div>
     </div>
   );
-  function articleImage(article: Article): string {
-    return article.cover_url || campusStudents;
-  }
 
   return (
     <AppShell aside={aside}>
@@ -319,7 +316,7 @@ export function HomePage() {
                       : "InfoCampus";
                     const date = isNews
                       ? dateLong(slide.article.created_at)
-                      : "InscriÃ§ões abertas";
+                      : "Inscrições abertas";
                     const cardClass =
                       "group relative block h-64 w-full shrink-0 snap-start overflow-hidden rounded-xl bg-muted text-left sm:h-80 lg:h-[25rem]";
                     const cardContent = (

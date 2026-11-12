@@ -13,7 +13,7 @@ import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { AuthProvider } from "@/lib/auth";
-import { Toaster } from "@/components/UI/sonner";
+import { Toaster } from "@/components/ui/sonner";
 import { FeedbackBanner } from "@/components/FeedbackBanner";
 
 function NotFoundComponent() {

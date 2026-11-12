@@ -15,7 +15,7 @@ import {
 import { dateLong } from "@/lib/format";
 import { useCampusData } from "@/hooks/useCampusData";
 import { useAuth } from "@/lib/auth";
-import { Input } from "@/components/UI/input";
+import { Input } from "@/components/ui/input";
 
 export function ListingPage({
   kind,

@@ -8,11 +8,11 @@ import { PageHeading } from "@/components/CampusContent/PageHeading";
 import { useAuth, useProfile } from "@/lib/auth";
 import { safeUrl, isSafeHttpUrl } from "@/lib/url";
 import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/UI/button";
-import { Input } from "@/components/UI/input";
-import { Label } from "@/components/UI/label";
-import { Textarea } from "@/components/UI/textarea";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/UI/avatar";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LoginPrompt } from "./LoginPrompt";
 
 export function EditProfilePage() {

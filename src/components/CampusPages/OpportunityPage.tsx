@@ -4,7 +4,7 @@ import { AppShell } from "@/components/AppShell";
 import { BackButton, Empty, OpportunityTile, SectionHeading } from "@/components/CampusContent";
 import { safeUrl } from "@/lib/url";
 import { dateLong } from "@/lib/format";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 import { useCampusData } from "@/hooks/useCampusData";
 
 export function OpportunityPage({ id }: { id: string }) {
@@ -43,7 +43,7 @@ export function OpportunityPage({ id }: { id: string }) {
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
             {item.deadline && (
               <p className="flex items-center gap-2">
-                <span className="font-semibold text-foreground">InscriÃ§ões:</span>
+                <span className="font-semibold text-foreground">Inscrições:</span>
                 <span>{item.period ? item.period : `Até ${dateLong(item.deadline)}`}</span>
               </p>
             )}

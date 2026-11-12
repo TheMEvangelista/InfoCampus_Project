@@ -11,7 +11,7 @@ import { useCampusData } from "@/hooks/useCampusData";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { safeUrl } from "@/lib/url";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 
 export function CommunityPage({ slug }: { slug: string }) {
   const { communities, posts } = useCampusData();

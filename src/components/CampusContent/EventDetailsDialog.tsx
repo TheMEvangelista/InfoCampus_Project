@@ -3,7 +3,7 @@ import { ptBR } from "date-fns/locale";
 import { CalendarDays, MapPin } from "lucide-react";
 import type { CategorizedEvent } from "@/lib/event-category";
 import { eventCategoryStyles } from "@/lib/event-category";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/UI/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export function EventDetailsDialog({ event, onClose }: { event: CategorizedEvent | null; onClose: () => void }) {
   const category = event ? eventCategoryStyles[event.category] : null;

@@ -6,7 +6,7 @@ import { content } from "@/lib/content";
 import { useAuth, useIsStaff } from "@/lib/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { dateLong } from "@/lib/format";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 import { useCampusData } from "@/hooks/useCampusData";
 import { LoginPrompt } from "./LoginPrompt";
 
@@ -72,12 +72,12 @@ export function AdminPage() {
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               ["Artigos", articles.data?.length],
-              ["PublicaÃ§ões", posts.data?.length],
+              ["Publicações", posts.data?.length],
               ["Comunidades", communities.data?.length],
             ].map(([label, value]) => (
               <div key={String(label)} className="rounded-md border border-border bg-card p-6">
                 <p className="text-sm text-muted-foreground">{label}</p>
-                <p className="mt-2 text-3xl font-extrabold text-primary-deep">{value ?? "â€”"}</p>
+                <p className="mt-2 text-3xl font-extrabold text-primary-deep">{value ?? "—"}</p>
               </div>
             ))}
           </div>

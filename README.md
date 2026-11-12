@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-=======
-
 # InfoCampus 🎓
 
 **Informação, conexão e oportunidades em um só lugar.**
@@ -132,5 +129,3 @@ Construir um espaço digital que aproxime pessoas, conhecimento e oportunidades,
 ---
 
 **InfoCampus — conectando conhecimento, pessoas e oportunidades.**
-
-> > > > > > > 3b9577034bb42c502b4cd3a3a1faf72782fbfad3

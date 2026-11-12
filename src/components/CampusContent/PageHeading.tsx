@@ -11,5 +11,3 @@ export function PageHeading({
     </div>
   );
 }
-type BackDestination =
-  "/" | "/noticias" | "/eventos" | "/oportunidades" | "/comunidades" | "/mensagens";
