@@ -1,6 +1,6 @@
 import { useState, FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Heart, MessageCircle, MoreHorizontal, Send, Copy, Pencil, Trash2, Flag, MessageSquareOff, ExternalLink, Share2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,7 +23,7 @@ export function PostCard({ post }: { post: Post }) {
   const [editing, setEditing] = useState(false);
   const [editedContent, setEditedContent] = useState(post.content);
   const isAuthor = user?.id === post.author_id;
-  const commentsDisabled = Boolean((post as Post & { comments_enabled?: boolean }).comments_enabled === false);
+  const commentsDisabled = post.comments_enabled === false;
   const liked = post.post_likes.some((l) => l.user_id === user?.id);
   async function like() {
     if (!user) return toast.error("Entre na sua conta para curtir.");

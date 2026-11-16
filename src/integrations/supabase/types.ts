@@ -305,36 +305,6 @@ export type Database = {
           },
         ]
       }
-      follows: {
-        Row: {
-          follower_id: string
-          following_id: string
-        }
-        Insert: {
-          follower_id: string
-          following_id: string
-        }
-        Update: {
-          follower_id?: string
-          following_id?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "follows_follower_id_fkey"
-            columns: ["follower_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "follows_following_id_fkey"
-            columns: ["following_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       friend_requests: {
         Row: { id: string; requester_id: string; recipient_id: string; status: string; created_at: string }
         Insert: { id?: string; requester_id: string; recipient_id: string; status?: string; created_at?: string }
@@ -510,6 +480,7 @@ export type Database = {
       posts: {
         Row: {
           author_id: string
+          comments_enabled: boolean
           community_id: string | null
           content: string
           created_at: string
@@ -520,6 +491,7 @@ export type Database = {
         }
         Insert: {
           author_id: string
+          comments_enabled?: boolean
           community_id?: string | null
           content: string
           created_at?: string
@@ -530,6 +502,7 @@ export type Database = {
         }
         Update: {
           author_id?: string
+          comments_enabled?: boolean
           community_id?: string | null
           content?: string
           created_at?: string
