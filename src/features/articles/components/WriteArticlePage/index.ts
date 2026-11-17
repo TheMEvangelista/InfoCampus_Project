@@ -1,0 +1,1 @@
+export { WriteArticlePage } from "./WriteArticlePage";

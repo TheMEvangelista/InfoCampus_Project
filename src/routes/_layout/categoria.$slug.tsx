@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CategoryPage } from "@/components/CampusPages/CategoryPage";
+import { CategoryPage } from "@/features/articles";
 
 export const Route = createFileRoute("/_layout/categoria/$slug")({
   head: () => ({

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AdminPage } from "@/components/CampusPages/AdminPage";
+import { AdminPage } from "@/features/admin";
 
 export const Route = createFileRoute("/_layout/admin")({
   head: () => ({

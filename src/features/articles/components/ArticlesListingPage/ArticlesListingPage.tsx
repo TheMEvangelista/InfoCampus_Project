@@ -1,0 +1,28 @@
+import { useRouterState } from "@tanstack/react-router";
+import { BackButton, Empty, PageHeading } from "@/shared/layout";
+import { ArticleCard } from "../ArticleCard";
+import { useCampusData } from "@/shared/hooks/useCampusData";
+
+export function ArticlesListingPage() {
+  const { articles: allArticles } = useCampusData();
+  const q = String(
+    (useRouterState({ select: (s) => s.location.search }) as { q?: string }).q ?? "",
+  ).toLowerCase();
+
+  const filteredArticles = allArticles.data?.filter((a) =>
+    `${a.title} ${a.subtitle ?? ""} ${a.tags.join(" ")}`.toLowerCase().includes(q),
+  );
+
+  return (
+    <>
+      <BackButton fallbackTo="/" />
+      <PageHeading title="Artigos" />
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {filteredArticles?.map((article) => (
+          <ArticleCard key={article.id} article={article} />
+        ))}
+        {filteredArticles?.length === 0 && <Empty />}
+      </div>
+    </>
+  );
+}

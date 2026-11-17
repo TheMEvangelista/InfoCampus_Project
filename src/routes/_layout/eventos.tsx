@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EventsPage } from "@/components/CampusPages/EventsPage";
+import { EventsPage } from "@/features/events";
 
 export const Route = createFileRoute("/_layout/eventos")({
   head: () => ({

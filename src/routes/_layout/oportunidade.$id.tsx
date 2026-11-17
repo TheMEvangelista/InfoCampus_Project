@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { OpportunityPage } from "@/components/CampusPages/OpportunityPage";
+import { OpportunityPage } from "@/features/opportunities";
 
 export const Route = createFileRoute("/_layout/oportunidade/$id")({
   head: () => ({

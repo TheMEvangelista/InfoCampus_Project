@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ListingPage } from "@/components/CampusPages/ListingPage";
+import { CommunitiesListingPage } from "@/features/communities";
 
 export const Route = createFileRoute("/_layout/comunidades")({
   head: () => ({
@@ -12,5 +12,5 @@ export const Route = createFileRoute("/_layout/comunidades")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ListingPage kind="comunidades" />,
+  component: CommunitiesListingPage,
 });

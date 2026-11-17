@@ -12,9 +12,9 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { AuthProvider } from "@/lib/auth";
-import { Toaster } from "@/components/ui/sonner";
-import { FeedbackBanner } from "@/components/FeedbackBanner";
+import { AuthProvider } from "@/features/auth";
+import { Toaster } from "@/shared/ui/sonner";
+import { FeedbackBanner } from "@/shared/layout";
 
 function NotFoundComponent() {
   return (
@@ -127,14 +127,17 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const isAuthPage = pathname.startsWith("/entrar") || pathname.startsWith("/cadastro") || pathname.startsWith("/registrar");
+  const isAuthPage =
+    pathname.startsWith("/entrar") ||
+    pathname.startsWith("/cadastro") ||
+    pathname.startsWith("/registrar");
 
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
-        {!isAuthPage && <FeedbackBanner />}
+        {/* {!isAuthPage && <FeedbackBanner />} */}
         <Toaster position="top-center" richColors />
       </AuthProvider>
     </QueryClientProvider>

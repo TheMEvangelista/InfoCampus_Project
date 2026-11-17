@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ProfilePage } from "@/components/CampusPages/ProfilePage";
+import { ProfilePage } from "@/features/profile";
 
 export const Route = createFileRoute("/_layout/perfil/$username")({
   head: () => ({

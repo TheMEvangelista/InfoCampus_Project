@@ -24,7 +24,14 @@
     "exactOptionalPropertyTypes": true,
     "noUncheckedSideEffectImports": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@/lib/utils": ["./src/shared/lib/utils"],
+      "@/lib/format": ["./src/shared/lib/format"],
+      "@/lib/url": ["./src/shared/lib/url"],
+      "@/lib/error-capture": ["./src/shared/lib/error-capture"],
+      "@/lib/error-page": ["./src/shared/lib/error-page"],
+      "@/hooks/use-mobile": ["./src/shared/hooks/use-mobile"],
+      "@/components/ui/*": ["./src/shared/ui/*"]
     }
   }
 }

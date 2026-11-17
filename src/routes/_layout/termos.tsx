@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LegalPage } from "@/components/CampusPages/LegalPage";
+import { LegalPage } from "@/shared/layout";
 
 export const Route = createFileRoute("/_layout/termos")({
   head: () => ({

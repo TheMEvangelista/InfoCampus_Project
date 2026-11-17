@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArticlePage } from "@/components/CampusPages/ArticlePage";
+import { ArticlePage } from "@/features/articles";
 
 export const Route = createFileRoute("/_layout/artigo/$slug")({
   head: () => ({

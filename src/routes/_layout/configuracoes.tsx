@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SettingsPage } from "@/components/CampusPages/SettingsPage";
+import { SettingsPage } from "@/features/profile";
 
 export const Route = createFileRoute("/_layout/configuracoes")({
   head: () => ({

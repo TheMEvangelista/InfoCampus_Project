@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { EntrarPage } from "@/components/EntrarPage/EntrarPage";
+import { EntrarPage } from "@/features/auth";
 
 export const Route = createFileRoute("/entrar")({
   head: () => ({

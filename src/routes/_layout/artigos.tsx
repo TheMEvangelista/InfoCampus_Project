@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ListingPage } from "@/components/CampusPages/ListingPage";
+import { ArticlesListingPage } from "@/features/articles";
 
 export const Route = createFileRoute("/_layout/artigos")({
   head: () => ({
@@ -12,5 +12,5 @@ export const Route = createFileRoute("/_layout/artigos")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <ListingPage kind="artigos" />,
+  component: ArticlesListingPage,
 });

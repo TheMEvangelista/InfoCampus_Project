@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SearchPage } from "@/components/SearchPage";
-import { normalizeKind, normalizePage, normalizeSearch } from "@/lib/search";
+import { SearchPage, normalizeKind, normalizePage, normalizeSearch } from "@/features/search";
 
 export const Route = createFileRoute("/_layout/buscar")({
   validateSearch: (search: Record<string, unknown>) => ({
