@@ -25,7 +25,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { postsQueryOptions } from "@/features/posts/api/posts.queries";
+import { communitiesQueryOptions } from "@/features/communities/api/communities.queries";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 
 const sortName = (a: { full_name: string }, b: { full_name: string }) =>
@@ -34,7 +35,8 @@ const sortName = (a: { full_name: string }, b: { full_name: string }) =>
 export function ProfilePage({ username }: { username: string }) {
   const { user } = useAuth();
   const { data: self } = useProfile();
-  const { posts, communities } = useCampusData();
+  const posts = useQuery(postsQueryOptions.byAuthor(profile?.id));
+  const communities = useQuery(communitiesQueryOptions.list());
   const queryClient = useQueryClient();
   const [communityFilter, setCommunityFilter] = useState<string | null>(null);
   const [communitySearch, setCommunitySearch] = useState("");
@@ -54,10 +56,7 @@ export function ProfilePage({ username }: { username: string }) {
     },
   });
   const isOwner = self?.id === profile?.id;
-  const allProfilePosts = useMemo(
-    () => (posts.data ?? []).filter((post) => post.author_id === profile?.id),
-    [posts.data, profile?.id],
-  );
+  const allProfilePosts = useMemo(() => posts.data ?? [], [posts.data]);
   const profilePosts = useMemo(
     () =>
       allProfilePosts.filter((post) => !communityFilter || post.community_id === communityFilter),

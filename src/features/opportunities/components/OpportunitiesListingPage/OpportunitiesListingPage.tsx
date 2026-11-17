@@ -1,10 +1,11 @@
 import { useRouterState } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { BackButton, Empty, PageHeading } from "@/shared/layout";
 import { OpportunityTile } from "../OpportunityTile";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { opportunitiesQueryOptions } from "@/features/opportunities/api/opportunities.queries";
 
 export function OpportunitiesListingPage() {
-  const { opportunities } = useCampusData();
+  const opportunities = useQuery(opportunitiesQueryOptions.list());
   const q = String(
     (useRouterState({ select: (s) => s.location.search }) as { q?: string }).q ?? "",
   ).toLowerCase();

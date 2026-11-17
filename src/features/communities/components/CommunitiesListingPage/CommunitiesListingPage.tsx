@@ -2,12 +2,13 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { BackButton, Empty, PageHeading } from "@/shared/layout";
 import { CommunityTile } from "../CommunityTile";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { useQuery } from "@tanstack/react-query";
+import { communitiesQueryOptions } from "@/features/communities/api/communities.queries";
 import { useAuth } from "@/features/auth";
 import { Input } from "@/shared/ui/input";
 
 export function CommunitiesListingPage() {
-  const { communities } = useCampusData();
+  const communities = useQuery(communitiesQueryOptions.list());
   const { user } = useAuth();
   const [communitySearch, setCommunitySearch] = useState("");
 

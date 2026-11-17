@@ -1,7 +1,8 @@
 import { BackButton, Empty, PageHeading } from "@/shared/layout";
 import { EventDetailsDialog } from "../EventDetailsDialog";
 import { Calendar } from "@/shared/ui/calendar";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { useQuery } from "@tanstack/react-query";
+import { eventsQueryOptions } from "@/features/events/api/events.queries";
 import { createCalendarEntries } from "../../lib/sample-events";
 import { getEventCategory, eventCategoryStyles, type CategorizedEvent } from "../../lib/event-category";
 import { isSameDay, isSameMonth, startOfMonth, format } from "date-fns";
@@ -16,7 +17,7 @@ const filters = ["Todos", "Feriados", "Formação & Oficinas", "Comemorativos"] 
 const registrationUrl = safeUrl("https://prpgi.ifma.edu.br/inscricoes/edital-223-2026");
 
 export function EventsPage() {
-  const { events } = useCampusData();
+  const events = useQuery(eventsQueryOptions.list());
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const [selectedDay, setSelectedDay] = useState<Date>();
   const [highlightedEventId, setHighlightedEventId] = useState<string | null>(null);

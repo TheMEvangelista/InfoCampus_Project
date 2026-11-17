@@ -10,3 +10,14 @@ export async function fetchCommunities(): Promise<Community[]> {
   if (error) throw new Error(error.message);
   return (data ?? []) as Community[];
 }
+
+export async function fetchCommunityBySlug(slug: string): Promise<Community | null> {
+  const { data, error } = await supabase
+    .from("communities")
+    .select("id,slug,name,description,cover_url,community_members(user_id)")
+    .eq("slug", slug)
+    .single();
+
+  if (error) throw new Error(error.message);
+  return (data ?? null) as Community | null;
+}

@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { QueryClient } from "@tanstack/react-query";
 import { CommunitiesListingPage } from "@/features/communities";
+import { communitiesQueryOptions } from "@/features/communities/api/communities.queries";
 
 export const Route = createFileRoute("/_layout/comunidades")({
   head: () => ({
@@ -12,5 +14,9 @@ export const Route = createFileRoute("/_layout/comunidades")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: async ({ context }) => {
+    const queryClient = context.queryClient as QueryClient;
+    return await queryClient.ensureQueryData(communitiesQueryOptions.list());
+  },
   component: CommunitiesListingPage,
 });

@@ -4,12 +4,14 @@ import { BackButton, Empty, SectionHeading } from "@/shared/layout";
 import { OpportunityTile } from "../OpportunityTile";
 import { safeUrl, dateLong } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { useQuery } from "@tanstack/react-query";
+import { opportunitiesQueryOptions } from "@/features/opportunities/api/opportunities.queries";
 
 export function OpportunityPage({ id }: { id: string }) {
-  const { opportunities } = useCampusData();
-  const item = opportunities.data?.find((o) => o.id === id);
-  const others = opportunities.data?.filter((o) => o.id !== id).slice(0, 4) ?? [];
+  const opportunity = useQuery(opportunitiesQueryOptions.detail(id));
+  const allOpportunities = useQuery(opportunitiesQueryOptions.list());
+  const item = opportunity.data;
+  const others = (allOpportunities.data ?? []).filter((o) => o.id !== id).slice(0, 4);
   const editalUrl = item ? safeUrl(item.edital_url) : null;
   const attachments = item
     ? (item.attachments ??

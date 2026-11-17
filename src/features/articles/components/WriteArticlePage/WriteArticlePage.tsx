@@ -1,22 +1,23 @@
 import { useState, SubmitEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { PageHeading, BackButton } from "@/shared/layout";
-import { fetchCategories } from "../../api/articles";
 import { useAuth, useIsStaff, useProfile, LoginPrompt } from "@/features/auth";
 import { isSafeHttpUrl } from "@/shared/lib";
-import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import { Textarea } from "@/shared/ui/textarea";
+import { categoriesQueryOptions } from "@/features/articles/api/articles.queries";
+import { useCreateArticleMutation } from "@/features/articles/api/articles.queries";
 
 export function WriteArticlePage() {
   const { user } = useAuth();
   const { data: isStaff } = useIsStaff();
   const { data: ownProfile } = useProfile();
-  const { data: categories } = useQuery({ queryKey: ["categories"], queryFn: fetchCategories });
+  const { data: categories } = useQuery(categoriesQueryOptions.list());
+  const createArticleMutation = useCreateArticleMutation();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
 
@@ -37,28 +38,37 @@ export function WriteArticlePage() {
         description: "Use um endereço que comece com http:// ou https://.",
       });
     setBusy(true);
-    const { error } = await supabase.from("articles").insert({
-      title,
-      slug,
-      subtitle: String(form.get("subtitle") ?? ""),
-      content: String(form.get("content") ?? ""),
-      cover_url: cover || null,
-      category_id: String(form.get("category_id") || "") || null,
-      author_id: user.id,
-    });
-    setBusy(false);
-    if (error) toast.error(error.message);
-    else if (isStaff) {
-      toast.success("Artigo publicado!");
-      navigate({ to: "/artigo/$slug", params: { slug } });
-    } else {
-      toast.success("Artigo enviado para revisão", {
-        description: "Ele será publicado depois que a moderação aprovar.",
-      });
-      if (ownProfile)
-        navigate({ to: "/perfil/$username", params: { username: ownProfile.username } });
-      else navigate({ to: "/" });
-    }
+    createArticleMutation.mutate(
+      {
+        title,
+        slug,
+        subtitle: String(form.get("subtitle") ?? ""),
+        content: String(form.get("content") ?? ""),
+        cover_url: cover || null,
+        category_id: String(form.get("category_id") || "") || null,
+        author_id: user.id,
+      },
+      {
+        onSuccess: () => {
+          setBusy(false);
+          if (isStaff) {
+            toast.success("Artigo publicado!");
+            navigate({ to: "/artigo/$slug", params: { slug } });
+          } else {
+            toast.success("Artigo enviado para revisão", {
+              description: "Ele será publicado depois que a moderação aprovar.",
+            });
+            if (ownProfile)
+              navigate({ to: "/perfil/$username", params: { username: ownProfile.username } });
+            else navigate({ to: "/" });
+          }
+        },
+        onError: (error) => {
+          setBusy(false);
+          toast.error(error.message);
+        },
+      },
+    );
   }
 
   return (

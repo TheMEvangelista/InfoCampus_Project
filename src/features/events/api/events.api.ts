@@ -10,3 +10,14 @@ export async function fetchEvents(): Promise<CampusEvent[]> {
   if (error) throw new Error(error.message);
   return (data ?? []) as CampusEvent[];
 }
+
+export async function fetchEventById(id: string): Promise<CampusEvent | null> {
+  const { data, error } = await supabase
+    .from("events")
+    .select("id,title,summary,location,starts_at")
+    .eq("id", id)
+    .single();
+
+  if (error) throw new Error(error.message);
+  return (data ?? null) as CampusEvent | null;
+}

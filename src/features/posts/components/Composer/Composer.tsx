@@ -1,16 +1,16 @@
 import { useRef, useState, type ChangeEvent, type DragEvent, type SubmitEvent } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { ImagePlus, Link2, Send, Trash2, UploadCloud, Users, X } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth, useProfile } from "@/features/auth";
-import { fetchCommunities } from "@/features/communities";
+import { communitiesQueryOptions } from "@/features/communities/api/communities.queries";
 import { isSafeHttpUrl, safeUrl } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Textarea } from "@/shared/ui/textarea";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
+import { useCreatePostMutation } from "@/features/posts/api/posts.queries";
 
 export function Composer({
   communityId,
@@ -21,12 +21,8 @@ export function Composer({
 }) {
   const { user } = useAuth();
   const { data: profile } = useProfile();
-  const queryClient = useQueryClient();
-  const { data: communities, isLoading: communitiesLoading } = useQuery({
-    queryKey: ["communities"],
-    queryFn: fetchCommunities,
-    enabled: !!user && !communityId,
-  });
+  const communities = useQuery(communitiesQueryOptions.list());
+  const createPostMutation = useCreatePostMutation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
   const [imageOpen, setImageOpen] = useState(false);
@@ -113,29 +109,38 @@ export function Composer({
   ) {
     if (!user) return;
     setBusy(true);
-    const { error } = await supabase.from("posts").insert({
-      author_id: user.id,
-      community_id: destinationId,
-      content: text.trim(),
-      ...(uploadedImage?.url || imageUrl.trim()
-        ? { image_url: uploadedImage?.url ?? imageUrl.trim() }
-        : {}),
-      ...(validLinks.length ? { link_urls: validLinks } : {}),
-    });
-    setBusy(false);
-    if (error) return toast.error(error.message);
-    setText("");
-    setImageUrl("");
-    setLinks([]);
-    setLinksOpen(false);
-    setUploadedImage(null);
-    setDestinationOpen(false);
-    toast.success("Publicação criada!");
-    await queryClient.invalidateQueries({ queryKey: ["posts"] });
+    createPostMutation.mutate(
+      {
+        author_id: user.id,
+        community_id: destinationId,
+        content: text.trim(),
+        ...(uploadedImage?.url || imageUrl.trim()
+          ? { image_url: uploadedImage?.url ?? imageUrl.trim() }
+          : {}),
+        ...(validLinks.length ? { link_urls: validLinks } : {}),
+        comments_enabled: true,
+      },
+      {
+        onSuccess: () => {
+          setBusy(false);
+          setText("");
+          setImageUrl("");
+          setLinks([]);
+          setLinksOpen(false);
+          setUploadedImage(null);
+          setDestinationOpen(false);
+          toast.success("Publicação criada!");
+        },
+        onError: (error) => {
+          setBusy(false);
+          toast.error(error.message);
+        },
+      },
+    );
   }
 
   const joinedCommunities =
-    communities?.filter((community) =>
+    (communities.data ?? []).filter((community) =>
       community.community_members.some((member) => member.user_id === user?.id),
     ) ?? [];
 
@@ -296,12 +301,12 @@ export function Composer({
                     </Avatar>
                     <span className="min-w-0 flex-1 truncate font-medium">Meu perfil</span>
                   </button>
-                  {communitiesLoading && (
+                  {communities.isLoading && (
                     <p className="px-3 py-2 text-sm text-muted-foreground">
                       Carregando comunidades...
                     </p>
                   )}
-                  {!communitiesLoading &&
+                  {!communities.isLoading &&
                     joinedCommunities.map((community) => (
                       <button
                         key={community.id}
@@ -327,7 +332,7 @@ export function Composer({
                         </span>
                       </button>
                     ))}
-                  {!communitiesLoading && joinedCommunities.length === 0 && (
+                  {!communities.isLoading && joinedCommunities.length === 0 && (
                     <p className="px-3 py-2 text-sm text-muted-foreground">
                       Você ainda não participa de comunidades.
                     </p>

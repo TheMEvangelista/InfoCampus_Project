@@ -1,28 +1,10 @@
-export type Author = {
-  id: string;
-  username: string;
-  full_name: string;
-  avatar_url: string | null;
-};
+import type { Tables } from "@/integrations/supabase/types";
 
-export type Category = {
-  id: string;
-  slug: string;
-  name: string;
-  description: string | null;
-};
+export type Author = Tables<"profiles">;
 
-export type Article = {
-  id: string;
-  slug: string;
-  title: string;
-  subtitle: string | null;
-  content: string;
-  cover_url: string | null;
-  created_at: string;
-  featured: boolean;
-  tags: string[];
-  author_id: string | null;
+export type Category = Tables<"categories">;
+
+export type Article = Tables<"articles"> & {
   profiles: Author | null;
   categories: Category | null;
 };

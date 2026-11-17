@@ -7,7 +7,11 @@ import { Composer, PostCard } from "@/features/posts";
 import { NewsArticleCard, articleImage } from "@/features/articles";
 import { dateLong, dayMonth, safeUrl } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { articlesQueryOptions } from "@/features/articles/api/articles.queries";
+import { postsQueryOptions } from "@/features/posts/api/posts.queries";
+import { eventsQueryOptions } from "@/features/events/api/events.queries";
+import { communitiesQueryOptions } from "@/features/communities/api/communities.queries";
+import { opportunitiesQueryOptions } from "@/features/opportunities/api/opportunities.queries";
 import { useAuth } from "@/features/auth";
 import {
   createCalendarEntries,
@@ -25,7 +29,11 @@ const featuredCarouselContentTypes = ["news", "opportunity", "event", "article"]
 const favoriteCommunitiesStorageKey = "infocampus-favorite-communities";
 
 export function HomePage() {
-  const { articles, posts, events, communities, opportunities } = useCampusData();
+  const articles = useQuery(articlesQueryOptions.list());
+  const posts = useQuery(postsQueryOptions.list());
+  const events = useQuery(eventsQueryOptions.list());
+  const communities = useQuery(communitiesQueryOptions.list());
+  const opportunities = useQuery(opportunitiesQueryOptions.list());
   const { user } = useAuth();
   const [communityFeedFilter, setCommunityFeedFilter] = useState<
     "all" | "friends" | "communities" | "opportunities"

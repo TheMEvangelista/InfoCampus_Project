@@ -1,8 +1,5 @@
-export type Community = {
-  id: string;
-  slug: string;
-  name: string;
-  description: string | null;
-  cover_url: string | null;
+import type { Tables } from "@/integrations/supabase/types";
+
+export type Community = Tables<"communities"> & {
   community_members: { user_id: string }[];
 };

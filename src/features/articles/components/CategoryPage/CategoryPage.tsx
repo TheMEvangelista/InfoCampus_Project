@@ -1,9 +1,11 @@
 import { ArticleCard } from "../ArticleCard";
 import { BackButton, Empty, PageHeading } from "@/shared/layout";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { useQuery } from "@tanstack/react-query";
+import { articlesQueryOptions, categoriesQueryOptions } from "@/features/articles/api/articles.queries";
 
 export function CategoryPage({ slug }: { slug: string }) {
-  const { articles, categories } = useCampusData();
+  const articles = useQuery(articlesQueryOptions.list());
+  const categories = useQuery(categoriesQueryOptions.list());
   const category = categories.data?.find((c) => c.slug === slug);
   const filtered = articles.data?.filter((a) => a.categories?.slug === slug);
   return (

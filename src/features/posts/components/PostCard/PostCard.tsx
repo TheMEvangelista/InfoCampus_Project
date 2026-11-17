@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Heart, MessageCircle, MoreHorizontal, Send, Copy, Pencil, Trash2, Flag, MessageSquareOff, ExternalLink, Share2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/features/auth";
 import type { Post } from "../../types";
 import { timeAgo, safeUrl } from "@/shared/lib";
@@ -12,6 +11,14 @@ import { Input } from "@/shared/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/shared/ui/dropdown-menu";
 import { Textarea } from "@/shared/ui/textarea";
+import {
+  useTogglePostLikeMutation,
+  useDeletePostMutation,
+  useUpdatePostMutation,
+  useCreateReportMutation,
+  useCreateCommentMutation,
+  commentsQueryOptions,
+} from "../../api/posts.queries";
 
 export function PostCard({ post }: { post: Post }) {
   const { user } = useAuth();
@@ -24,14 +31,18 @@ export function PostCard({ post }: { post: Post }) {
   const isAuthor = user?.id === post.author_id;
   const commentsDisabled = post.comments_enabled === false;
   const liked = post.post_likes.some((l) => l.user_id === user?.id);
+  const toggleLike = useTogglePostLikeMutation();
+  const deletePostMutation = useDeletePostMutation();
+  const updatePostMutation = useUpdatePostMutation();
+  const createReportMutation = useCreateReportMutation();
+  const createCommentMutation = useCreateCommentMutation();
+  const comments = useQuery(commentsQueryOptions.byPost(post.id));
+
   async function like() {
     if (!user) return toast.error("Entre na sua conta para curtir.");
-    const result = liked
-      ? await supabase.from("post_likes").delete().eq("post_id", post.id).eq("user_id", user.id)
-      : await supabase.from("post_likes").insert({ post_id: post.id, user_id: user.id });
-    if (result.error) toast.error(result.error.message);
-    else queryClient.invalidateQueries({ queryKey: ["posts"] });
+    toggleLike.mutate({ postId: post.id, userId: user.id });
   }
+
   async function copyLink() {
     const postUrl = new URL(window.location.href);
     postUrl.searchParams.set("publicacao", post.id);
@@ -39,44 +50,73 @@ export function PostCard({ post }: { post: Post }) {
     try { await navigator.clipboard.writeText(postUrl.toString()); toast.success("Link copiado!"); }
     catch { toast.error("Não foi possível copiar o link."); }
   }
+
   async function deletePost() {
-    const { error } = await supabase.from("posts").delete().eq("id", post.id).eq("author_id", user?.id ?? "");
-    if (error) toast.error(error.message);
-    else { toast.success("Publicação excluída."); await queryClient.invalidateQueries({ queryKey: ["posts"] }); }
+    if (!user) return;
+    if (!window.confirm("Excluir esta publicação? Essa ação não pode ser desfeita.")) return;
+    deletePostMutation.mutate(post.id, {
+      onSuccess: () => {
+        toast.success("Publicação excluída.");
+      },
+      onError: (error) => toast.error(error.message),
+    });
   }
+
   async function updatePost() {
     if (!editedContent.trim()) return toast.error("A publicação não pode ficar vazia.");
-    const { error } = await supabase.from("posts").update({ content: editedContent.trim() }).eq("id", post.id).eq("author_id", user?.id ?? "");
-    if (error) toast.error(error.message);
-    else { setEditing(false); toast.success("Publicação atualizada."); await queryClient.invalidateQueries({ queryKey: ["posts"] }); }
+    updatePostMutation.mutate({ id: post.id, updates: { content: editedContent.trim() } }, {
+      onSuccess: () => {
+        setEditing(false);
+        toast.success("Publicação atualizada.");
+      },
+      onError: (error) => toast.error(error.message),
+    });
   }
+
   async function toggleComments() {
-    const { error } = await supabase.from("posts").update({ comments_enabled: commentsDisabled }).eq("id", post.id).eq("author_id", user?.id ?? "");
-    if (error) toast.error(error.message);
-    else { toast.success(commentsDisabled ? "Comentários ativados." : "Comentários desativados."); await queryClient.invalidateQueries({ queryKey: ["posts"] }); }
+    updatePostMutation.mutate({ id: post.id, updates: { comments_enabled: commentsDisabled } }, {
+      onSuccess: () => {
+        toast.success(commentsDisabled ? "Comentários ativados." : "Comentários desativados.");
+      },
+      onError: (error) => toast.error(error.message),
+    });
   }
+
   async function reportPost() {
     if (!user) return toast.error("Entre na sua conta para denunciar.");
-    const { error } = await supabase.from("reports").insert({ reporter_id: user.id, item_type: "post", item_id: post.id, reason: "Denúncia de publicação" });
-    if (error) toast.error(error.message);
-    else toast.success("Denúncia enviada para análise.");
+    createReportMutation.mutate({
+      reporter_id: user.id,
+      item_type: "post",
+      item_id: post.id,
+      reason: "Denúncia de publicação",
+    }, {
+      onSuccess: () => toast.success("Denúncia enviada para análise."),
+      onError: (error) => toast.error(error.message),
+    });
   }
+
   async function submitComment(e: FormEvent) {
     e.preventDefault();
     if (!user) return toast.error("Entre para comentar.");
     if (!comment.trim()) return;
     setBusy(true);
-    const { error } = await supabase
-      .from("comments")
-      .insert({ post_id: post.id, author_id: user.id, content: comment.trim() });
-    setBusy(false);
-    if (error) toast.error(error.message);
-    else {
-      setComment("");
-      toast.success("Comentário enviado!");
-      queryClient.invalidateQueries({ queryKey: ["posts"] });
-    }
+    createCommentMutation.mutate({
+      post_id: post.id,
+      author_id: user.id,
+      content: comment.trim(),
+    }, {
+      onSuccess: () => {
+        setComment("");
+        setBusy(false);
+        toast.success("Comentário enviado!");
+      },
+      onError: (error) => {
+        setBusy(false);
+        toast.error(error.message);
+      },
+    });
   }
+
   return (
     <article
       id={`post-${post.id}`}
@@ -170,7 +210,7 @@ export function PostCard({ post }: { post: Post }) {
           <MessageCircle />
           {post.comments.length}
         </Button>
-</div>
+      </div>
       {showComments && !commentsDisabled && (
         <div className="mt-3 border-t border-border pt-3">
           <form onSubmit={submitComment} className="flex gap-2">
@@ -184,29 +224,25 @@ export function PostCard({ post }: { post: Post }) {
               <Send />
             </Button>
           </form>
-          <PostComments postId={post.id} />
+          <PostComments postId={post.id} commentsData={comments.data} />
         </div>
       )}
     </article>
   );
 }
 
-function PostComments({ postId }: { postId: string }) {
-  const { data } = useQuery({
-    queryKey: ["post-comments", postId],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("comments")
-        .select("id,content,created_at,profiles(full_name,username)")
-        .eq("post_id", postId)
-        .order("created_at", { ascending: true });
-      if (error) throw error;
-      return data;
-    },
-  });
+type CommentData = {
+  id: string;
+  content: string;
+  created_at: string;
+  author_id: string;
+  profiles: { full_name: string; username: string } | null;
+};
+
+function PostComments({ postId, commentsData }: { postId: string; commentsData: CommentData[] | undefined }) {
   return (
     <div className="space-y-2 pt-3">
-      {data?.map((c) => (
+      {commentsData?.map((c) => (
         <p key={c.id} className="rounded-md bg-muted p-3 text-xs">
           <b>{c.profiles?.full_name ?? "Estudante"}</b> {c.content}
         </p>
@@ -214,4 +250,3 @@ function PostComments({ postId }: { postId: string }) {
     </div>
   );
 }
-

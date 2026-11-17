@@ -1,7 +1,3 @@
-export type CampusEvent = {
-  id: string;
-  title: string;
-  summary: string | null;
-  location: string | null;
-  starts_at: string;
-};
+import type { Tables } from "@/integrations/supabase/types";
+
+export type CampusEvent = Tables<"events">;

@@ -1,5 +1,5 @@
 export * from "./types";
-export * from "./api/articles";
+export * from "./api/articles.api";
 export * from "./lib/articleImage";
 export { ArticleCard } from "./components/ArticleCard";
 export { NewsArticleCard } from "./components/NewsArticleCard";

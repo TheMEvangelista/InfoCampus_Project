@@ -5,58 +5,42 @@ import { useAuth, useIsStaff, LoginPrompt } from "@/features/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { dateLong } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
-import { useCampusData } from "@/shared/hooks/useCampusData";
-
-type PendingArticle = {
-  id: string;
-  slug: string;
-  title: string;
-  subtitle: string | null;
-  content: string;
-  created_at: string;
-  featured: boolean;
-  profiles: { full_name: string; username: string } | null;
-};
-
+import { articlesQueryOptions } from "@/features/articles/api/articles.queries";
+import { postsQueryOptions } from "@/features/posts/api/posts.queries";
+import { communitiesQueryOptions } from "@/features/communities/api/communities.queries";
+import { useUpdateArticleStatusMutation, useDeleteArticleMutation } from "@/features/articles/api/articles.queries";
 export function AdminPage() {
   const { user } = useAuth();
   const { data: isStaff } = useIsStaff();
-  const { articles, posts, communities } = useCampusData();
-  const queryClient = useQueryClient();
-  const pending = useQuery({
-    queryKey: ["pending-articles"],
-    enabled: !!isStaff,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("articles")
-        .select(
-          "id,slug,title,subtitle,content,created_at,featured,profiles!articles_author_id_fkey(full_name,username)",
-        )
-        .eq("published", false)
-        .order("created_at", { ascending: false });
-      if (error) throw error;
-      return (data ?? []) as unknown as PendingArticle[];
-    },
-  });
+  const articles = useQuery(articlesQueryOptions.list());
+  const posts = useQuery(postsQueryOptions.list());
+  const communities = useQuery(communitiesQueryOptions.list());
+  const updateStatus = useUpdateArticleStatusMutation();
+  const deleteArticle = useDeleteArticleMutation();
   async function review(id: string, action: "approve" | "feature" | "reject") {
     if (
       action === "reject" &&
       !window.confirm("Rejeitar e excluir este artigo? Essa ação não pode ser desfeita.")
     )
       return;
-    const { error } =
-      action === "reject"
-        ? await supabase.from("articles").delete().eq("id", id)
-        : await supabase
-            .from("articles")
-            .update(
-              action === "feature" ? { published: true, featured: true } : { published: true },
-            )
-            .eq("id", id);
-    if (error) return toast.error(error.message);
-    toast.success(action === "reject" ? "Artigo rejeitado." : "Artigo publicado!");
-    queryClient.invalidateQueries({ queryKey: ["pending-articles"] });
-    queryClient.invalidateQueries({ queryKey: ["articles"] });
+    if (action === "reject") {
+      deleteArticle.mutate(id, {
+        onSuccess: () => {
+          toast.success("Artigo rejeitado.");
+        },
+        onError: (error) => toast.error(error.message),
+      });
+    } else {
+      updateStatus.mutate(
+        { id, updates: action === "feature" ? { published: true, featured: true } : { published: true } },
+        {
+          onSuccess: () => {
+            toast.success("Artigo publicado!");
+          },
+          onError: (error) => toast.error(error.message),
+        },
+      );
+    }
   }
   return (
     <>

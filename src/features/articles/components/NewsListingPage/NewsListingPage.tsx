@@ -1,15 +1,16 @@
 import { useRouterState } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
 import { BackButton, Empty, PageHeading } from "@/shared/layout";
 import { NewsArticleCard } from "../NewsArticleCard";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { articlesQueryOptions } from "@/features/articles/api/articles.queries";
 
 export function NewsListingPage() {
-  const { articles: allArticles } = useCampusData();
+  const articles = useQuery(articlesQueryOptions.list());
   const q = String(
     (useRouterState({ select: (s) => s.location.search }) as { q?: string }).q ?? "",
   ).toLowerCase();
 
-  const filteredArticles = allArticles.data?.filter((a) =>
+  const filteredArticles = articles.data?.filter((a) =>
     `${a.title} ${a.subtitle ?? ""} ${a.tags.join(" ")}`.toLowerCase().includes(q),
   );
 

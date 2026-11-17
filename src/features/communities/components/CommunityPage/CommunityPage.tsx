@@ -3,14 +3,17 @@ import { Link } from "@tanstack/react-router";
 import { Users, MessageSquare } from "lucide-react";
 import { PostCard, Composer } from "@/features/posts";
 import { BackButton } from "@/shared/layout";
-import { useCampusData } from "@/shared/hooks/useCampusData";
+import { useQuery } from "@tanstack/react-query";
+import { communitiesQueryOptions } from "@/features/communities/api/communities.queries";
+import { postsQueryOptions } from "@/features/posts/api/posts.queries";
 import { useAuth } from "@/features/auth";
 import { safeUrl } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
 import { useCommunityMembership } from "./functions/useCommunityMembership";
 
 export function CommunityPage({ slug }: { slug: string }) {
-  const { communities, posts } = useCampusData();
+  const communities = useQuery(communitiesQueryOptions.list());
+  const posts = useQuery(postsQueryOptions.list());
   const { user } = useAuth();
   const [sort, setSort] = useState<"recentes" | "populares">("recentes");
   const community = communities.data?.find((item) => item.slug === slug);
