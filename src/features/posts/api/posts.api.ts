@@ -78,6 +78,27 @@ export async function deletePost(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
+export async function uploadPostMedia(
+  file: File,
+  userId: string,
+): Promise<{ path: string; url: string; name: string; size: number }> {
+  const path = `${userId}/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+  const { error } = await supabase.storage.from("post-media").upload(path, file, {
+    cacheControl: "3600",
+    contentType: file.type,
+    upsert: false,
+  });
+  if (error) throw new Error(error.message);
+  const url = supabase.storage.from("post-media").getPublicUrl(path).data.publicUrl;
+  return { path, url, name: file.name, size: file.size };
+}
+
+export async function deletePostMedia(path: string): Promise<void> {
+  const { error } = await supabase.storage.from("post-media").remove([path]);
+  if (error) throw new Error(error.message);
+}
+
+
 export async function togglePostLike(postId: string, userId: string): Promise<void> {
   const { data: existing } = await supabase
     .from("post_likes")

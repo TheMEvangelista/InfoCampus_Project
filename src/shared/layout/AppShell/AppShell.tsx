@@ -1,39 +1,17 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
-  Bell,
   BriefcaseBusiness,
   CalendarDays,
-  ChevronDown,
   Home,
-  LogOut,
-  Menu,
   Newspaper,
-  Search,
-  Settings,
-  UserRound,
   Users,
-  X,
 } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
-import { supabase } from "@/integrations/supabase/client";
-import { safeUrl, cn } from "@/shared/lib";
-import { Logo } from "../Logo";
-import { Button } from "@/shared/ui/button";
-import { Input } from "@/shared/ui/input";
-import { Avatar, AvatarFallback, AvatarImage } from "@/shared/ui/avatar";
-import { Badge } from "@/shared/ui/badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/shared/ui/dropdown-menu";
+import { cn } from "@/shared/lib";
 import { SidebarNav } from "../SidebarNav";
 import { useIsDesktop } from "./functions/useIsDesktop";
 import { useSidebarControls } from "./functions/useSidebarControls";
+import { AppShellHeader } from "./components/AppShellHeader";
 
 const mobileNavItems = [
   { to: "/", label: "Início", icon: Home },
@@ -81,10 +59,8 @@ export function AppShell({
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [mobileSidebarTop, setMobileSidebarTop] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const queryClient = useQueryClient();
   const isDesktop = useIsDesktop();
   const isImmersive = immersive || pathname.startsWith("/mensagens");
   const { mobileOpen, collapsed, toggleSidebar, closeMobileSidebar, collapseSidebar } =
@@ -101,17 +77,6 @@ export function AppShell({
     return () => observer.disconnect();
   }, [mobileSearchOpen]);
 
-  async function handleSignOut() {
-    if (onSignOut) {
-      onSignOut();
-      return;
-    }
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    await supabase.auth.signOut();
-    navigate({ to: "/entrar", replace: true });
-  }
-
   function handleSearchSubmit() {
     const query = term.trim();
     if (!query) return;
@@ -120,185 +85,38 @@ export function AppShell({
       setMobileSearchOpen(false);
       return;
     }
-    navigate({ to: "/buscar", search: { q: query, tipo: "artigos", pagina: 1 } });
+    void navigate({ to: "/buscar", search: { q: query, tipo: "artigos", pagina: 1 } });
     setMobileSearchOpen(false);
+  }
+
+  function handleSignOut() {
+    if (onSignOut) {
+      onSignOut();
+      return;
+    }
+    void navigate({ to: "/entrar", replace: true });
   }
 
   return (
     <div
       className={isImmersive ? "h-dvh overflow-hidden bg-background" : "min-h-screen bg-background"}
     >
-      <header
+      <AppShellHeader
         ref={headerRef}
-        className="sticky top-0 z-40 border-b border-border bg-card/95 backdrop-blur"
-      >
-        <div className="mx-auto grid max-w-[1600px] grid-cols-[auto_1fr] items-center gap-3 px-3 py-3 md:grid-cols-[auto_1fr_auto]">
-          <div className="flex min-w-0 items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={(isDesktop ? !collapsed : mobileOpen) ? "Fechar menu" : "Abrir menu"}
-              aria-expanded={isDesktop ? !collapsed : mobileOpen}
-              className="hidden lg:inline-flex lg:ml-3.5 [&_svg]:size-6 hover:bg-muted hover:text-foreground"
-              onClick={toggleSidebar}
-            >
-              {(isDesktop ? !collapsed : mobileOpen) ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </Button>
-            <Link to="/" className="shrink-0">
-              <Logo />
-            </Link>
-          </div>
-
-          <form
-            className="relative mx-auto hidden w-full max-w-xl md:block"
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSearchSubmit();
-            }}
-          >
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={term}
-              onChange={(e) => setTerm(e.target.value)}
-              placeholder="Buscar pessoas, artigos ou comunidades..."
-              aria-label="Buscar no InfoCampus"
-              maxLength={100}
-              className="rounded-full bg-muted pl-9"
-            />
-          </form>
-
-          <div className="flex shrink-0 items-center gap-1 justify-self-end sm:gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              aria-label="Abrir pesquisa"
-              aria-expanded={mobileSearchOpen}
-              onClick={() => setMobileSearchOpen((open) => !open)}
-            >
-              <Search className="h-5 w-5" />
-            </Button>
-            <Button
-              asChild
-              variant="ghost"
-              size="icon"
-              className="relative hidden md:inline-flex"
-              aria-label="Notificações"
-            >
-              <Link to="/notificacoes">
-                <Bell className="h-5 w-5" />
-                {!!unreadCount && (
-                  <Badge className="absolute -top-0.5 -right-0.5 h-5 min-w-5 justify-center rounded-full bg-secondary px-1 text-[10px] text-secondary-foreground">
-                    {unreadCount}
-                  </Badge>
-                )}
-              </Link>
-            </Button>
-
-            {user ? (
-              <DropdownMenu open={profileMenuOpen} onOpenChange={setProfileMenuOpen}>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    aria-label="Abrir menu do perfil"
-                    className="group flex items-center gap-2 rounded-full p-1 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <Avatar className="h-9 w-9 ring-2 ring-transparent transition-all group-hover:ring-primary/50 group-data-[state=open]:ring-primary">
-                      <AvatarImage src={safeUrl(profile?.avatar_url) ?? undefined} alt="" />
-                      <AvatarFallback>
-                        {(profile?.full_name ?? "?").slice(0, 1).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                    <ChevronDown
-                      className={`mr-1 h-4 w-4 text-muted-foreground transition-all duration-200 group-hover:text-primary ${profileMenuOpen ? "rotate-180 text-primary" : "rotate-0"}`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-72 rounded-2xl p-2">
-                  <DropdownMenuLabel className="flex items-center gap-3 rounded-xl border border-border p-3 font-normal">
-                    <Avatar className="h-11 w-11">
-                      <AvatarImage src={safeUrl(profile?.avatar_url) ?? undefined} alt="" />
-                      <AvatarFallback>
-                        {(profile?.full_name ?? "?").slice(0, 1).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="min-w-0">
-                      <span className="block truncate text-sm font-bold text-foreground">
-                        {profile?.full_name ?? "Estudante"}
-                      </span>
-                      <span className="block truncate text-xs font-normal text-muted-foreground">
-                        @{profile?.username ?? "usuário"}
-                      </span>
-                    </span>
-                  </DropdownMenuLabel>
-                  {profile && (
-                    <DropdownMenuItem asChild className="mt-1.5">
-                      <Link to="/perfil/$username" params={{ username: profile.username ?? "" }}>
-                        <UserRound className="mr-2 h-4 w-4" /> Perfil
-                      </Link>
-                    </DropdownMenuItem>
-                  )}
-                  <DropdownMenuItem asChild className="mt-1 md:hidden">
-                    <Link to="/notificacoes" className="flex items-center">
-                      <Bell className="mr-2 h-4 w-4" /> Notificações
-                      {!!unreadCount && (
-                        <Badge className="ml-auto h-5 min-w-5 justify-center rounded-full bg-secondary px-1 text-[10px] text-secondary-foreground">
-                          {unreadCount}
-                        </Badge>
-                      )}
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="mt-1">
-                    <Link to="/configuracoes">
-                      <Settings className="mr-2 h-4 w-4" /> Configurações
-                    </Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator className="my-2" />
-                  <DropdownMenuItem
-                    onSelect={(event) => {
-                      event.preventDefault();
-                      void handleSignOut();
-                    }}
-                    className="text-destructive focus:text-destructive"
-                  >
-                    <LogOut className="mr-2 h-4 w-4" /> Sair da conta
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Button asChild size="sm">
-                <Link to="/entrar">Entrar</Link>
-              </Button>
-            )}
-          </div>
-        </div>
-        {mobileSearchOpen && (
-          <form
-            role="search"
-            className="flex gap-2 border-t border-border px-3 py-3 md:hidden"
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSearchSubmit();
-            }}
-          >
-            <Input
-              autoFocus
-              aria-label="Pesquisar no InfoCampus"
-              maxLength={100}
-              value={term}
-              onChange={(e) => setTerm(e.target.value)}
-              placeholder="Buscar pessoas ou artigos..."
-            />
-            <Button type="submit" aria-label="Pesquisar">
-              <Search />
-            </Button>
-          </form>
-        )}
-      </header>
+        isDesktop={isDesktop}
+        collapsed={collapsed}
+        mobileOpen={mobileOpen}
+        onToggleSidebar={toggleSidebar}
+        searchTerm={term}
+        onSearchTermChange={setTerm}
+        onSearchSubmit={handleSearchSubmit}
+        mobileSearchOpen={mobileSearchOpen}
+        onToggleMobileSearch={() => setMobileSearchOpen((open) => !open)}
+        user={user}
+        profile={profile}
+        unreadCount={unreadCount}
+        onSignOut={handleSignOut}
+      />
 
       <div
         className={cn(
@@ -383,7 +201,9 @@ export function AppShell({
             <Link
               key={to}
               to={to}
-              className={`flex flex-col items-center gap-1 pb-1 text-[10px] ${active ? "font-semibold text-primary" : "text-muted-foreground"}`}
+              className={`flex flex-col items-center gap-1 pb-1 text-[10px] ${
+                active ? "font-semibold text-primary" : "text-muted-foreground"
+              }`}
             >
               <Icon className="h-5 w-5" />
               <span>{label}</span>

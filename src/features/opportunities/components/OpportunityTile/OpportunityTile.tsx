@@ -1,18 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import type { Opportunity } from "../../types";
+import { getOpportunityTypeLabel, type Opportunity } from "../../types";
 import { dateLong } from "@/shared/lib";
 
-const opportunityLabels: Record<string, string> = {
-  estagio: "Estágio",
-  emprego: "Emprego",
-  bolsa: "Bolsa",
-  pesquisa: "Pesquisa",
-  monitoria: "Monitoria",
+export type OpportunityTileProps = {
+  item: Pick<Opportunity, "id" | "type" | "title" | "description" | "deadline" | "period">;
 };
 
-export function OpportunityTile({ item }: { item: Opportunity }) {
-  const label = (opportunityLabels[item.type] ?? item.type).toUpperCase();
+export function OpportunityTile({ item }: OpportunityTileProps) {
+  const label = getOpportunityTypeLabel(item.type).toUpperCase();
 
   return (
     <Link

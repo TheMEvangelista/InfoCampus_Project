@@ -6,6 +6,7 @@ import { safeUrl, dateLong } from "@/shared/lib";
 import { Button } from "@/shared/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { opportunitiesQueryOptions } from "@/features/opportunities/api/opportunities.queries";
+import { getOpportunityTypeLabel } from "../../types";
 
 export function OpportunityPage({ id }: { id: string }) {
   const opportunity = useQuery(opportunitiesQueryOptions.detail(id));
@@ -33,7 +34,7 @@ export function OpportunityPage({ id }: { id: string }) {
                 to="/oportunidades"
                 className="text-xs font-extrabold uppercase tracking-wide text-secondary hover:underline"
               >
-                {item.type}
+                {getOpportunityTypeLabel(item.type)}
               </Link>
               <h1 className="mt-2 text-xl font-extrabold leading-tight text-foreground md:text-3xl">
                 {item.title}
@@ -50,7 +51,9 @@ export function OpportunityPage({ id }: { id: string }) {
             )}
             <p className="flex items-center gap-2">
               <span className="font-semibold text-foreground">Categoria:</span>
-              <span className="uppercase text-secondary font-bold">{item.type}</span>
+              <span className="uppercase text-secondary font-bold">
+                {getOpportunityTypeLabel(item.type)}
+              </span>
             </p>
           </div>
 
