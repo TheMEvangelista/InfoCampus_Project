@@ -8,22 +8,20 @@ O **InfoCampus** é uma plataforma educacional que centraliza informações e in
 
 Promover um ambiente educacional mais conectado, acessível e participativo, no qual os usuários possam se informar, compartilhar conteúdos, interagir com outras pessoas e descobrir oportunidades relevantes para sua trajetória acadêmica e profissional.
 
-## ✨ Funcionalidades e módulos
+## ✨ Funcionalidades e Módulos
 
-A estrutura atual do projeto contempla os seguintes módulos:
+A aplicação está organizada em domínios desacoplados (`features/`):
 
-- **Perfis de usuário:** informações pessoais, biografia, avatar e links.
-- **Autenticação e permissões:** integração com Supabase Auth e papéis de acesso (`admin`, `editor`, `author` e `user`).
-- **Artigos e notícias:** publicações organizadas por categorias, com tags e destaque.
-- **Feed de publicações:** posts com suporte a texto e links para imagens, vídeos e páginas externas.
-- **Comunidades:** espaços temáticos com participação de membros.
-- **Interações sociais:** comentários, curtidas, seguidores e itens salvos.
-- **Eventos educacionais:** divulgação de atividades com data e local.
-- **Oportunidades:** estágios, empregos, bolsas, pesquisa e monitoria.
-- **Mensagens e notificações:** recursos para comunicação entre usuários.
-- **Moderação:** registro de denúncias de conteúdos.
-
-> **Nota:** os módulos acima foram identificados na estrutura do banco de dados. A existência de uma tabela não significa, por si só, que toda a interface ou o fluxo correspondente esteja finalizado.
+- **Perfis e Usuários (`profile`):** Informações pessoais, bio, avatar, configurações de conta e visualização de publicações do autor.
+- **Autenticação e Permissões (`auth`):** Supabase Auth com gerenciamento de sessão reativo via contexto, login/cadastro e controle de papéis (`admin`, `editor`, `author`, `user`).
+- **Artigos e Notícias (`articles`):** Publicações científicas e acadêmicas, notícias do campus, organização por categorias, tags e fluxo de criação/submissão.
+- **Feed e Publicações (`posts`):** Criação de posts com suporte a textos, imagens e links, além de comentários e curtidas.
+- **Comunidades (`communities`):** Espaços temáticos por curso, área de estudo ou interesse, com gestão de membros.
+- **Eventos (`events`):** Agenda de palestras, workshops e eventos educacionais com informações completas e modal de detalhes.
+- **Oportunidades (`opportunities`):** Divulgação de estágios, bolsas, pesquisas, vagas de emprego e projetos acadêmicos.
+- **Comunicação (`messages` & `notifications`):** Mensageria bilateral entre usuários e central de notificações de interação.
+- **Painel Administrativo (`admin`):** Métricas e revisão/aprovação editorial de artigos submetidos.
+- **Busca Unificada (`search`):** Pesquisa integrada por publicações, artigos, usuários e comunidades.
 
 ## 🛠️ Tecnologias
 
@@ -32,36 +30,45 @@ A estrutura atual do projeto contempla os seguintes módulos:
 | Interface               | React 19, TypeScript            |
 | Aplicação e rotas       | TanStack Start, TanStack Router |
 | Estilização             | Tailwind CSS 4, Radix UI        |
-| Dados e estado          | TanStack Query                  |
+| Dados e estado          | TanStack Query (v5)             |
 | Formulários e validação | React Hook Form, Zod            |
 | Backend                 | Supabase                        |
 | Banco de dados          | PostgreSQL 17                   |
-| Build e desenvolvimento | Vite                            |
+| Runtime & Build         | Bun, Vite                       |
 
-## 🏗️ Arquitetura geral
+## 🏗️ Arquitetura do Frontend
+
+O código-fonte segue a arquitetura orientada a domínios de negócio e camadas reutilizáveis:
 
 ```text
-Usuário
-   │
-   ▼
-Aplicação web (React + TanStack Start)
-   │
-   ▼
-Supabase
-   ├── Auth: autenticação de usuários
-   └── PostgreSQL: dados da plataforma
-        ├── Perfis e permissões
-        ├── Artigos, categorias e posts
-        ├── Comunidades e interações
-        ├── Eventos e oportunidades
-        └── Mensagens, notificações e denúncias
+src/
+├── features/        # Módulos de domínio desacoplados (api, components, hooks, types)
+│   ├── admin/       # Dashboard administrativo e moderação
+│   ├── articles/    # Artigos acadêmicos, notícias e categorias
+│   ├── auth/        # Autenticação, sessão e controle de acesso
+│   ├── communities/ # Comunidades acadêmicas e membros
+│   ├── events/      # Eventos e workshops
+│   ├── home/        # Feed principal, destaques e consolidação
+│   ├── messages/    # Mensagens diretas entre usuários
+│   ├── notifications/ # Notificações
+│   ├── opportunities/ # Estágios, bolsas e projetos
+│   ├── posts/       # Postagens, comentários e curtidas
+│   ├── profile/     # Perfis e configurações de usuário
+│   └── search/      # Busca global
+├── routes/          # Rotas com TanStack Router (layout persistente via _layout.tsx)
+├── shared/          # Primitivos transversais agnósticos a regras de domínio
+│   ├── hooks/       # Hooks utilitários globais
+│   ├── layout/      # Estrutura visual (AppShell, SidebarNav, cabeçalhos)
+│   ├── lib/         # Funções utilitárias e tratamento de erro
+│   └── ui/          # Componentes visuais base (Radix UI + shadcn)
+└── integrations/    # Integrações externas (Supabase Client & Tipos)
 ```
 
-O banco utiliza chaves estrangeiras para relacionar os módulos e **Row Level Security (RLS)** nas tabelas do schema público. As políticas de acesso devem ser verificadas durante a evolução do sistema.
+Para detalhes sobre a refatoração, decisões de arquitetura e mapeamento de arquivos, consulte o [Relatório de Refatoração](docs/REFATORACAO.md).
 
-## 🗃️ Estrutura de dados
+## 🗃️ Estrutura de Dados
 
-O schema `public` possui **17 tabelas**:
+O banco de dados PostgreSQL (gerenciado via Supabase) conta com 17 tabelas com Row Level Security (RLS) habilitado:
 
 | Domínio                 | Tabelas                                                                      |
 | ----------------------- | ---------------------------------------------------------------------------- |
@@ -72,59 +79,49 @@ O schema `public` possui **17 tabelas**:
 | Comunicação             | `messages`, `notifications`                                                  |
 | Organização e moderação | `saved_items`, `reports`                                                     |
 
-As migrações registradas no banco estão organizadas em quatro etapas: schema, funções e triggers, RLS e permissões, e notificações.
+## 🚀 Executando Localmente
 
-## 🚀 Executando localmente
-
-**Pré-requisitos:** Node.js e um gerenciador de pacotes compatível com o projeto.
+**Pré-requisitos:** [Bun](https://bun.sh) (recomendado) ou Node.js (v20+).
 
 1. Clone o repositório:
-
    ```bash
    git clone https://github.com/TheMEvangelista/InfoCampus_Project.git
    cd InfoCampus_Project
    ```
 
 2. Instale as dependências:
-
    ```bash
-   npm install
+   bun install
    ```
 
-3. Configure as variáveis de ambiente exigidas pela integração com Supabase. Consulte o código de inicialização do cliente para identificar os nomes exatos das variáveis. **Não publique chaves privadas ou credenciais administrativas.**
+3. Configure o arquivo `.env` com as chaves do seu projeto Supabase:
+   ```env
+   VITE_SUPABASE_URL=https://seu-projeto.supabase.co
+   VITE_SUPABASE_ANON_KEY=sua-chave-anon-publica
+   ```
 
 4. Inicie o servidor de desenvolvimento:
-
    ```bash
-   npm run dev
+   bun run dev
    ```
 
-### Scripts disponíveis
+### Scripts Disponíveis
 
-| Comando             | Finalidade                               |
-| ------------------- | ---------------------------------------- |
-| `npm run dev`       | Inicia o ambiente de desenvolvimento     |
-| `npm run build`     | Gera a versão de produção                |
-| `npm run build:dev` | Executa build em modo de desenvolvimento |
-| `npm run preview`   | Pré-visualiza o build                    |
-| `npm run lint`      | Executa a análise estática com ESLint    |
-| `npm run format`    | Formata o código com Prettier            |
+| Comando                | Finalidade                                               |
+| ---------------------- | -------------------------------------------------------- |
+| `bun run dev`          | Inicia o ambiente de desenvolvimento local               |
+| `bun run build`        | Compila e gera a versão de produção (.output)            |
+| `bun run build:dev`    | Executa build com profiling em modo de desenvolvimento   |
+| `bun run preview`      | Pré-visualiza o pacote compilado localmente              |
+| `bun run lint`         | Executa a análise estática com ESLint                    |
+| `bun run format`       | Formata todo o código com Prettier                       |
+| `bun generate:routes`  | Gera as declarações de rotas do TanStack Router (`tsr`)  |
 
-## 🔐 Segurança
+## 🔐 Segurança e Boas Práticas
 
-- As 17 tabelas públicas identificadas possuem RLS habilitado.
-- O banco possui relacionamentos e restrições de integridade.
-- Papéis de acesso estão previstos no modelo de dados.
-- Políticas RLS, permissões e fluxos de autenticação precisam ser testados antes de um lançamento em produção.
-- Nunca armazene segredos ou chaves administrativas no frontend.
-
-## 📌 Estado do projeto
-
-O InfoCampus possui uma base técnica e um modelo de dados estruturados para funcionalidades educacionais e sociais. A implementação completa das telas, a integração ponta a ponta, os testes e o deploy devem ser avaliados separadamente.
-
-## 🌱 Visão
-
-Construir um espaço digital que aproxime pessoas, conhecimento e oportunidades, tornando a experiência educacional mais conectada, colaborativa e acessível.
+- Todas as tabelas do schema público possuem políticas ativas de **Row Level Security (RLS)**.
+- O acesso direto ao cliente do Supabase é isolado na camada de dados (`features/*/api` e `features/auth`), desacoplando as telas e os componentes de apresentação.
+- Chaves de serviço/administrador jamais devem ser expostas no código do cliente.
 
 ---
 
