@@ -17,6 +17,8 @@ export const OPPORTUNITY_TYPE_LABELS: Record<string, string> = {
   bolsa: "Bolsa",
   pesquisa: "Pesquisa",
   monitoria: "Monitoria",
+  projeto: "Projeto",
+  curso: "Curso",
   voluntariado: "Voluntariado",
   extensao: "Extensão",
 } as const;
