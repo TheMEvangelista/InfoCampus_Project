@@ -381,12 +381,16 @@ where username in (
   'cta.camila','cta.diego','cta.lara','mat.nicolas','mat.helena','mat.igor'
 )
 union all
-select 'comunidades_demo', count(*)::int from public.communities where slug like 'cc-%' or slug like 'zoo-%' or slug like 'qui-%' or slug like 'bio-%' or slug like 'cta-%' or slug like 'mat-%'
+select 'comunidades_demo', count(*)::int from public.communities where slug in (
+  'cc-devlab','cc-dados-ia','zoo-manejo','zoo-nutricao',
+  'qui-laboratorio','qui-ambiental','bio-biodiversidade','bio-ecologia',
+  'cta-tecnologia','cta-seguranca','mat-aplicada','mat-ensino'
+)
 union all
-select 'oportunidades_demo', count(*)::int from public.opportunities where id::text in (select md5('infocampus-demo-opportunity:' || slug) from (values
+select 'oportunidades_demo', count(*)::int from public.opportunities where id in (select md5('infocampus-demo-opportunity:' || slug)::uuid from (values
   ('opp-estagio-dev'),('opp-estagio-zoo'),('opp-estagio-alimentos'),('opp-projeto-biodiversidade'),('opp-projeto-quimica-agua'),('opp-projeto-modelagem'),('opp-bolsa-pibic-zoo'),('opp-bolsa-pibic-ia'),('opp-bolsa-microbio'),('opp-curso-python'),('opp-curso-lab'),('opp-curso-sensorial')
 ) as x(slug))
 union all
-select 'eventos_demo', count(*)::int from public.events where id::text in (select md5('infocampus-demo-event:' || slug) from (values
+select 'eventos_demo', count(*)::int from public.events where id in (select md5('infocampus-demo-event:' || slug)::uuid from (values
   ('evt-workshop-python'),('evt-palestra-bem-estar'),('evt-workshop-quimica'),('evt-palestra-biodiversidade'),('evt-workshop-alimentos'),('evt-palestra-matematica'),('evt-workshop-dados'),('evt-seminario-agua'),('evt-roda-pesquisa'),('evt-workshop-forragens'),('holiday-christmas-2026'),('holiday-new-year-2027')
 ) as x(slug));
