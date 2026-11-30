@@ -140,23 +140,20 @@ export function useHomeData() {
   }, [posts.data, friendIds, communityMemberIds, communityFeedFilter, communityFeedSort, joinedCommunities]);
 
   const homepageEvents = useMemo(() => {
-    const currentMonth = new Date();
-    const candidates = [
-      ...createCalendarEntries(currentMonth),
-      ...(events.data ?? []).map((event) => ({ ...event, category: getEventCategory(event) })),
-    ].sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+    const now = new Date();
+    const currentMonthEntries = createCalendarEntries(now);
+    const nextMonthDate = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const nextMonthEntries = createCalendarEntries(nextMonthDate);
 
-    return [20, 21, 22, 29, 30].flatMap((day) => {
-      const event = candidates.find((candidate) => {
-        const startsAt = new Date(candidate.starts_at);
-        return (
-          startsAt.getDate() === day &&
-          startsAt.getMonth() === currentMonth.getMonth() &&
-          startsAt.getFullYear() === currentMonth.getFullYear()
-        );
-      });
-      return event ? [event] : [];
-    });
+    const candidates = [
+      ...currentMonthEntries,
+      ...nextMonthEntries,
+      ...(events.data ?? []).map((event) => ({ ...event, category: getEventCategory(event) })),
+    ]
+      .filter((candidate) => new Date(candidate.starts_at) >= new Date(now.getFullYear(), now.getMonth(), now.getDate()))
+      .sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+
+    return candidates.slice(0, 5);
   }, [events.data]);
 
   const featuredSlides = useMemo<FeaturedSlide[]>(() => {
