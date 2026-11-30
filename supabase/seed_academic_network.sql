@@ -101,7 +101,6 @@ update public.profiles p
 set course = s.course,
     cohort = s.cohort,
     bio = s.bio,
-    gender = s.gender,
     links = '[]'::jsonb
 from students s
 where p.username = s.username;
