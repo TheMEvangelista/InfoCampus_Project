@@ -675,6 +675,8 @@ export type Database = {
         | "bolsa"
         | "pesquisa"
         | "monitoria"
+        | "projeto"
+        | "curso"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -812,6 +814,8 @@ export const Constants = {
         "bolsa",
         "pesquisa",
         "monitoria",
+        "projeto",
+        "curso",
       ],
     },
   },
