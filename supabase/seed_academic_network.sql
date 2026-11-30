@@ -356,7 +356,17 @@ join public.profiles p on p.course = case
   when c.slug like 'cta-%' then 'Ciência e Tecnologia de Alimentos'
   when c.slug like 'mat-%' then 'Matemática'
 end
-where po.id::text like md5('infocampus-demo-post:%') || '%'
+where po.id in (
+  select md5('infocampus-demo-post:' || slug)::uuid
+  from (values
+    ('post-cc-algoritmos'), ('post-cc-dados'),
+    ('post-zoo-bem-estar'), ('post-zoo-forragens'),
+    ('post-qui-titulacao'), ('post-qui-agua'),
+    ('post-bio-campo'), ('post-bio-herbario'),
+    ('post-cta-sensorial'), ('post-cta-boas-praticas'),
+    ('post-mat-modelagem'), ('post-mat-ensino')
+  ) as demo_posts(slug)
+)
   and p.id <> po.author_id
 on conflict (post_id, user_id) do nothing;
 
