@@ -1,4 +1,6 @@
 import { createFileRoute, Outlet, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { AppShell } from "@/shared/layout";
 import { useAuth, useProfile, useIsStaff } from "@/features/auth";
 import { useUnreadCount } from "@/features/notifications";
@@ -14,6 +16,18 @@ function AppLayout() {
   const { data: isStaff } = useIsStaff();
   const { data: unreadCount = 0 } = useUnreadCount();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  async function handleSignOut() {
+    await queryClient.cancelQueries();
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      toast.error("Não foi possível sair da conta.", { description: error.message });
+      return;
+    }
+    queryClient.clear();
+    void navigate({ to: "/entrar", replace: true });
+  }
 
   async function handleSearch(term: string) {
     const query = term.trim();
@@ -40,6 +54,7 @@ function AppLayout() {
       unreadCount={unreadCount}
       isStaff={isStaff}
       onSearch={handleSearch}
+      onSignOut={() => void handleSignOut()}
     >
       <Outlet />
     </AppShell>

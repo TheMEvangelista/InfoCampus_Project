@@ -43,10 +43,10 @@ export function CommunityPage({ slug }: { slug: string }) {
     );
 
   return (
-    <div className="mx-auto max-w-5xl space-y-5 pb-12">
+    <div className="mx-auto max-w-5xl pb-12">
       <BackButton fallbackTo="/comunidades" label="Voltar" />
-      <section className="overflow-hidden rounded-md border border-border bg-card shadow-card">
-        <div className="relative h-40 overflow-hidden bg-linear-to-br from-emerald-800 via-teal-700 to-sky-700 sm:h-56">
+      <section className="mt-2 overflow-hidden rounded-md border border-border bg-card shadow-card">
+        <div className="relative h-28 overflow-hidden bg-linear-to-br from-emerald-800 via-teal-700 to-sky-700 sm:h-40">
           {safeUrl(community.cover_url) && (
             <img
               src={safeUrl(community.cover_url)!}
@@ -90,7 +90,7 @@ export function CommunityPage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
         <main className="order-last min-w-0 space-y-4 lg:order-first">
           <Composer communityId={community.id} disabled={!member} />
           <div className="flex flex-wrap items-center justify-between gap-3">

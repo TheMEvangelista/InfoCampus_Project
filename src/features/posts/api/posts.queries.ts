@@ -17,7 +17,7 @@ export const postsKeys = {
   all: ["posts"] as const,
   list: () => [...postsKeys.all, "list"] as const,
   detail: (id: string) => [...postsKeys.all, "detail", id] as const,
-  byAuthor: (authorId: string) => [...postsKeys.all, "by-author", authorId] as const,
+  byAuthor: (authorId?: string) => [...postsKeys.all, "by-author", authorId ?? ""] as const,
 };
 
 export const postsQueryOptions = {
@@ -32,10 +32,10 @@ export const postsQueryOptions = {
       queryFn: () => fetchPostById(id),
       enabled: !!id,
     }),
-  byAuthor: (authorId: string) =>
+  byAuthor: (authorId?: string) =>
     queryOptions({
       queryKey: postsKeys.byAuthor(authorId),
-      queryFn: () => fetchPostsByAuthor(authorId),
+      queryFn: () => fetchPostsByAuthor(authorId!),
       enabled: !!authorId,
     }),
 };
@@ -45,7 +45,7 @@ export function useCreatePostMutation() {
   return useMutation({
     mutationFn: createPost,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: postsKeys.list() });
+      void queryClient.invalidateQueries({ queryKey: postsKeys.all });
     },
   });
 }
@@ -56,7 +56,7 @@ export function useUpdatePostMutation() {
     mutationFn: ({ id, updates }: { id: string; updates: { content?: string; comments_enabled?: boolean } }) =>
       updatePost(id, updates),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: postsKeys.list() });
+      void queryClient.invalidateQueries({ queryKey: postsKeys.all });
     },
   });
 }
@@ -66,7 +66,7 @@ export function useDeletePostMutation() {
   return useMutation({
     mutationFn: deletePost,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: postsKeys.list() });
+      void queryClient.invalidateQueries({ queryKey: postsKeys.all });
     },
   });
 }
@@ -77,7 +77,7 @@ export function useTogglePostLikeMutation() {
     mutationFn: ({ postId, userId }: { postId: string; userId: string }) =>
       togglePostLike(postId, userId),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: postsKeys.list() });
+      void queryClient.invalidateQueries({ queryKey: postsKeys.all });
     },
   });
 }
@@ -87,7 +87,7 @@ export function useCreateReportMutation() {
   return useMutation({
     mutationFn: createReport,
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: postsKeys.list() });
+      void queryClient.invalidateQueries({ queryKey: postsKeys.all });
     },
   });
 }
@@ -112,7 +112,7 @@ export function useCreateCommentMutation() {
     mutationFn: createComment,
     onSuccess: (_, { postId }: { postId: string }) => {
       void queryClient.invalidateQueries({ queryKey: commentsKeys.byPost(postId) });
-      void queryClient.invalidateQueries({ queryKey: postsKeys.list() });
+      void queryClient.invalidateQueries({ queryKey: postsKeys.all });
     },
   });
 }

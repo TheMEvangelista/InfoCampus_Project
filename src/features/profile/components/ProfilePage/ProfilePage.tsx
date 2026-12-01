@@ -35,7 +35,6 @@ const sortName = (a: { full_name: string }, b: { full_name: string }) =>
 export function ProfilePage({ username }: { username: string }) {
   const { user } = useAuth();
   const { data: self } = useProfile();
-  const posts = useQuery(postsQueryOptions.byAuthor(profile?.id));
   const communities = useQuery(communitiesQueryOptions.list());
   const queryClient = useQueryClient();
   const [communityFilter, setCommunityFilter] = useState<string | null>(null);
@@ -55,7 +54,8 @@ export function ProfilePage({ username }: { username: string }) {
       return data;
     },
   });
-  const isOwner = self?.id === profile?.id;
+  const posts = useQuery(postsQueryOptions.byAuthor(profile?.id));
+  const isOwner = Boolean(profile?.id && (self?.id === profile.id || user?.id === profile.id));
   const allProfilePosts = useMemo(() => posts.data ?? [], [posts.data]);
   const profilePosts = useMemo(
     () =>

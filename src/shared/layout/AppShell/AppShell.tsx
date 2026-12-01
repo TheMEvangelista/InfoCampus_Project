@@ -90,6 +90,7 @@ export function AppShell({
   }
 
   function handleSignOut() {
+    closeMobileSidebar();
     if (onSignOut) {
       onSignOut();
       return;

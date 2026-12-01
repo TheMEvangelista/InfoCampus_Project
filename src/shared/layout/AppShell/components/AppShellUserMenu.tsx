@@ -76,9 +76,9 @@ export function AppShellUserMenu({
             </span>
           </span>
         </DropdownMenuLabel>
-        {profile && (
+        {profile?.username && (
           <DropdownMenuItem asChild className="mt-1.5">
-            <Link to="/perfil/$username" params={{ username: profile.username ?? "" }}>
+            <Link to="/perfil/$username" params={{ username: profile.username }}>
               <UserRound className="mr-2 h-4 w-4" /> Perfil
             </Link>
           </DropdownMenuItem>
@@ -102,6 +102,7 @@ export function AppShellUserMenu({
         <DropdownMenuItem
           onSelect={(event) => {
             event.preventDefault();
+            setProfileMenuOpen(false);
             onSignOut();
           }}
           className="text-destructive focus:text-destructive"
